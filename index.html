@@ -1,0 +1,2412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOPEBI Jember — Dari Anggota, Untuk Anggota</title>
+<meta name="description" content="Prototipe (demo) toko online KOPEBI Jember: sembako, sewa kendaraan, paket wisata, dan pengadaan untuk anggota.">
+<meta property="og:title" content="KOPEBI Jember — Dari Anggota, Untuk Anggota">
+<meta property="og:description" content="Prototipe (demo) toko online Koperasi Pegawai Bank Indonesia Jember.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2d5e'/%3E%3Ctext x='32' y='42' font-size='30' font-weight='900' text-anchor='middle' fill='%23fde047' font-family='Arial'%3EK%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --navy: #0f2d5e;
+    --navy-dark: #0a1f42;
+    --navy-soft: #1a3f7a;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --emerald: #059669;
+    --emerald-dark: #0d7a5f;
+    --emerald-soft: #ecfdf5;
+    --indigo: #4338ca;
+    --indigo-soft: #eef2ff;
+    --gold: #d97706;
+    --amber: #f59e0b;
+    --amber-soft: #fffbeb;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 6px 20px rgba(15, 45, 94, 0.09);
+    --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.18);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body { padding-bottom: 84px; }
+  @media (min-width: 900px) { body { padding-bottom: 32px; } }
+
+  button, input, select, textarea { font-family: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+  a { color: inherit; text-decoration: none; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+  .hidden { display: none !important; }
+
+  /* ===== HEADER ===== */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 66px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    cursor: pointer;
+  }
+  .brand-logo { width: 42px; height: 42px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .brand-text { min-width: 0; }
+  .brand-title { font-size: 16px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap; }
+  .brand-sub { font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .desktop-nav { display: none; align-items: center; gap: 6px; }
+  @media (min-width: 900px) { .desktop-nav { display: flex; } }
+  .nav-link {
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: all 0.18s;
+  }
+  .nav-link:hover { color: var(--navy); background: var(--bg); }
+  .nav-link.active { color: var(--navy); background: var(--blue-soft); font-weight: 700; }
+
+  .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .btn-account {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy);
+    transition: all 0.18s;
+    max-width: 190px;
+  }
+  .btn-account:hover { background: var(--blue-soft); border-color: #bfdbfe; }
+  .btn-account.logged-in { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .btn-account-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .btn-cart {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--navy);
+    color: #fff;
+    transition: transform 0.15s, background 0.18s;
+    flex-shrink: 0;
+  }
+  .btn-cart:hover { background: var(--navy-dark); }
+  .btn-cart:active { transform: scale(0.95); }
+  .cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--amber);
+    color: #0f172a;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+  }
+
+  /* ===== HERO BANNER ===== */
+  .hero {
+    margin-top: 16px;
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, #184e92 100%);
+    border-radius: 24px;
+    padding: 24px 20px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  @media (min-width: 768px) { .hero { padding: 36px 38px; margin-top: 22px; } }
+  .hero::before {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: -50px;
+    bottom: -70px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(5, 150, 105, 0.28) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+  @media (min-width: 820px) { .hero-grid { grid-template-columns: 1.45fr 0.75fr; gap: 32px; } }
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #fde68a;
+    margin-bottom: 12px;
+  }
+  .hero-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; }
+  .hero h1 { font-size: 24px; line-height: 1.2; font-weight: 900; letter-spacing: -0.025em; margin-bottom: 10px; }
+  @media (min-width: 768px) { .hero h1 { font-size: 34px; } }
+  .hero p { font-size: 13.5px; color: #dbeafe; line-height: 1.6; max-width: 580px; margin-bottom: 18px; }
+  @media (min-width: 768px) { .hero p { font-size: 15px; } }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 18px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    transition: all 0.16s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-gold { background: var(--amber); color: #0f172a; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35); }
+  .btn-gold:hover { background: #fbbf24; }
+  .btn-glass { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); }
+  .btn-glass:hover { background: rgba(255, 255, 255, 0.22); }
+  .btn-primary { background: var(--navy); color: #fff; }
+  .btn-primary:hover { background: var(--navy-dark); }
+  .btn-emerald { background: var(--emerald); color: #fff; }
+  .btn-emerald:hover { background: var(--emerald-dark); }
+  .btn-outline { background: var(--surface); color: var(--navy); border: 1.5px solid var(--border); }
+  .btn-outline:hover { background: var(--bg); border-color: #cbd5e1; }
+  .btn-danger-soft { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
+  .btn-danger-soft:hover { background: #fee2e2; }
+  .btn-full { width: 100%; }
+
+  .hero-logo-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--navy);
+    border-radius: 20px;
+    padding: 18px 16px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  }
+  .hero-logo-card .logo-wrap { margin-bottom: 6px; }
+  .hero-logo-card strong { font-size: 14px; font-weight: 800; color: var(--navy); }
+  .hero-logo-card span { font-size: 11px; font-weight: 600; color: var(--emerald-dark); margin-top: 2px; }
+
+  /* ===== BENEFITS STRIP ===== */
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+  @media (min-width: 820px) { .benefits-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; } }
+  .benefit-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--shadow-sm);
+  }
+  .benefit-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .bi-navy { background: var(--blue-soft); color: var(--navy); }
+  .bi-emerald { background: var(--emerald-soft); color: var(--emerald); }
+  .bi-amber { background: var(--amber-soft); color: var(--gold); }
+  .bi-indigo { background: var(--indigo-soft); color: var(--indigo); }
+  .benefit-card strong { display: block; font-size: 12px; font-weight: 800; color: var(--text); line-height: 1.25; }
+  .benefit-card span { display: block; font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+  /* ===== MEMBER STATUS BAR ===== */
+  .member-banner {
+    margin-top: 16px;
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+  .member-banner-info { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+  .trust-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--emerald-soft);
+    color: var(--emerald-dark);
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid #a7f3d0;
+  }
+
+  /* ===== ROLE PILLS ===== */
+  .role-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .role-organik { background: #dbeafe; color: #1e40af; }
+  .role-nonorganik { background: #e0e7ff; color: #3730a3; }
+  .role-ppbi { background: #d1fae5; color: #065f46; }
+
+  /* ===== CATALOG CONTROLS ===== */
+  .catalog-header {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .catalog-header { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+  }
+  .section-title { font-size: 20px; font-weight: 900; color: var(--navy); letter-spacing: -0.02em; }
+  .section-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  .search-wrap { position: relative; width: 100%; }
+  @media (min-width: 720px) { .search-wrap { width: 320px; } }
+  .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+  .search-input {
+    width: 100%;
+    padding: 11px 14px 11px 38px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 13.5px;
+    outline: none;
+    transition: border 0.16s, box-shadow 0.16s;
+  }
+  .search-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12); }
+
+  .filter-pills {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 12px 0 4px;
+    scrollbar-width: none;
+  }
+  .filter-pills::-webkit-scrollbar { display: none; }
+  .filter-pill {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    transition: all 0.16s;
+  }
+  .filter-pill:hover { border-color: #cbd5e1; color: var(--navy); }
+  .filter-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 3px 10px rgba(15, 45, 94, 0.22); }
+
+  /* ===== PRODUCT GRID ===== */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+  @media (max-width: 390px) { .product-grid { grid-template-columns: 1fr; } }
+  @media (min-width: 720px) { .product-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+  @media (min-width: 1024px) { .product-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
+
+  .product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+  .product-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .product-thumb {
+    position: relative;
+    height: 126px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+  .bg-sembako { background: linear-gradient(135deg, #ecfdf5 0%, #fef3c7 100%); }
+  .bg-sewa { background: linear-gradient(135deg, #eff6ff 0%, #e0e7ff 100%); }
+  .bg-wisata { background: linear-gradient(135deg, #ecfeff 0%, #d1fae5 100%); }
+  .bg-pengadaan { background: linear-gradient(135deg, #f1f5f9 0%, #e0f2fe 100%); }
+
+  .thumb-badges {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    pointer-events: none;
+  }
+  .cat-tag {
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 800;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+  .kredit-tag {
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: var(--emerald);
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 800;
+  }
+  .product-body { padding: 12px; display: flex; flex-direction: column; flex: 1; }
+  .product-name { font-size: 13.5px; font-weight: 800; color: var(--text); line-height: 1.3; margin-bottom: 4px; }
+  .product-spec { font-size: 11.5px; color: var(--muted); line-height: 1.35; margin-bottom: 10px; flex: 1; }
+  .product-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
+  }
+  .product-price { font-size: 15px; font-weight: 900; color: var(--navy); line-height: 1.1; }
+  .product-unit { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .btn-add {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: background 0.16s;
+  }
+  .btn-add:hover { background: var(--navy-dark); }
+  .stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--blue-soft);
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 3px;
+  }
+  .stepper button {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .stepper button:hover { background: var(--navy); color: #fff; }
+  .stepper span { font-size: 13px; font-weight: 800; color: var(--navy); min-width: 24px; text-align: center; }
+
+  /* ===== EMPTY STATE ===== */
+  .empty-state {
+    background: var(--surface);
+    border: 1px dashed #cbd5e1;
+    border-radius: 20px;
+    padding: 40px 20px;
+    text-align: center;
+    margin-top: 12px;
+  }
+  .empty-state h3 { font-size: 16px; font-weight: 800; color: var(--navy); margin-top: 10px; }
+  .empty-state p { font-size: 13px; color: var(--muted); margin: 4px 0 16px; }
+
+  /* ===== ORDERS & ACCOUNT VIEWS ===== */
+  .view-section { margin-top: 20px; }
+  .order-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 12px;
+  }
+  .order-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .order-id { font-size: 14px; font-weight: 800; color: var(--navy); }
+  .order-date { font-size: 11.5px; color: var(--muted); }
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .st-lunas { background: var(--emerald-soft); color: var(--emerald-dark); }
+  .st-pending { background: var(--amber-soft); color: #92400e; }
+  .st-kredit { background: #dbeafe; color: #1e40af; }
+  .order-mid { padding: 10px 0; font-size: 12.5px; color: var(--text); display: flex; flex-direction: column; gap: 4px; }
+  .order-bot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
+  }
+
+  .profile-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+  }
+  .profile-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: #fff;
+    font-size: 20px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  @media (min-width: 640px) { .info-grid { grid-template-columns: repeat(2, 1fr); } }
+  .info-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 13px;
+  }
+  .info-box small { display: block; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+  .info-box strong { display: block; font-size: 13.5px; font-weight: 700; color: var(--text); margin-top: 2px; word-break: break-word; }
+
+  /* ===== FOOTER ===== */
+  .site-footer {
+    margin-top: 32px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 24px 0;
+  }
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .footer-inner { flex-direction: row; justify-content: space-between; text-align: left; }
+  }
+
+  /* ===== MOBILE BOTTOM NAV ===== */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 45;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: 66px;
+    box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.07);
+  }
+  @media (min-width: 900px) { .bottom-nav { display: none; } }
+  .bnav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    position: relative;
+  }
+  .bnav-btn.active { color: var(--navy); }
+  .bnav-badge {
+    position: absolute;
+    top: 6px;
+    right: calc(50% - 18px);
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--amber);
+    color: #0f172a;
+    font-size: 10px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ===== OVERLAY & DRAWER ===== */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(15, 23, 42, 0.56);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s;
+  }
+  .overlay.open { opacity: 1; pointer-events: auto; }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 55;
+    width: 100%;
+    max-width: 440px;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-lg);
+    transform: translateX(100%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-head {
+    padding: 15px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8fafc;
+  }
+  .drawer-head h3 { font-size: 16px; font-weight: 900; color: var(--navy); }
+  .drawer-head p { font-size: 11.5px; color: var(--muted); }
+  .icon-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .icon-close:hover { background: #e2e8f0; }
+  .drawer-body { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .drawer-foot { padding: 14px 16px; border-top: 1px solid var(--border); background: #f8fafc; }
+
+  .cart-item {
+    display: flex;
+    gap: 10px;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #fff;
+    align-items: center;
+  }
+  .cart-item-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cart-item-info { flex: 1; min-width: 0; }
+  .cart-item-name { font-size: 12.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cart-item-price { font-size: 12.5px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+  .cart-item-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+  .mini-cat { font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; }
+  .mini-smb { background: var(--emerald-soft); color: var(--emerald-dark); }
+  .mini-non { background: var(--amber-soft); color: #92400e; }
+
+  /* ===== PAYMENT OPTIONS ===== */
+  .pay-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.16s;
+    background: #fff;
+  }
+  .pay-option.selected { border-color: var(--navy); background: var(--blue-soft); }
+  .pay-option.selected-kredit { border-color: var(--emerald); background: var(--emerald-soft); }
+  .pay-option.disabled { opacity: 0.82; cursor: not-allowed; background: #f8fafc; }
+  .pay-option input { margin-top: 3px; accent-color: var(--navy); width: 16px; height: 16px; flex-shrink: 0; }
+  .pay-title { font-size: 13px; font-weight: 800; color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .pay-desc { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+  .qris-pill { font-size: 9.5px; font-weight: 900; background: #dc2626; color: #fff; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.04em; }
+
+  .kredit-warning {
+    margin-top: 8px;
+    padding: 10px;
+    border-radius: 10px;
+    background: var(--amber-soft);
+    border: 1px solid #fcd34d;
+    font-size: 11.5px;
+    color: #92400e;
+    line-height: 1.4;
+  }
+
+  .summary-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
+  .summary-total { display: flex; justify-content: space-between; font-size: 16px; font-weight: 900; color: var(--navy); padding-top: 8px; border-top: 1px solid var(--border); margin: 8px 0 12px; }
+
+  /* ===== MODALS ===== */
+  .modal-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(3px);
+  }
+  .modal-card {
+    background: var(--surface);
+    border-radius: 22px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    animation: modalPop 0.2s ease-out;
+  }
+  @keyframes modalPop {
+    from { opacity: 0; transform: scale(0.95) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #fff;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .modal-head-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .modal-head h3 { font-size: 15.5px; font-weight: 900; color: var(--navy); line-height: 1.2; }
+  .modal-head p { font-size: 11.5px; color: var(--muted); }
+  .modal-body { padding: 16px 18px 20px; }
+
+  /* 3-TAB SEGMENTED SWITCHER */
+  .tab-switcher {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    padding: 8px 4px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.25;
+    transition: all 0.16s;
+  }
+  .tab-btn.active {
+    background: #fff;
+    color: var(--navy);
+    font-weight: 800;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  }
+  .tab-btn.active.tab-ppbi { color: var(--emerald-dark); }
+
+  .tab-info-box {
+    padding: 11px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.45;
+    margin-bottom: 14px;
+    border: 1px solid #bfdbfe;
+    background: var(--blue-soft);
+    color: #1e3a8a;
+  }
+  .tab-info-box.info-ppbi { border-color: #a7f3d0; background: var(--emerald-soft); color: #065f46; }
+
+  .form-group { margin-bottom: 12px; }
+  .form-label { display: block; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+  .form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 13.5px;
+    outline: none;
+    transition: border 0.15s, box-shadow 0.15s;
+  }
+  .form-control:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12); }
+  textarea.form-control { resize: vertical; min-height: 64px; }
+  .form-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+
+  /* ===== QRIS BOX ===== */
+  .qris-box {
+    margin: 0 auto 14px;
+    width: 220px;
+    height: 220px;
+    padding: 10px;
+    border-radius: 18px;
+    border: 2px solid var(--navy);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--amber-soft);
+    color: #92400e;
+    border: 1px solid #fcd34d;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+
+  /* ===== INVOICE ===== */
+  .invoice-paper {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+  }
+  .invoice-head { text-align: center; padding-bottom: 12px; border-bottom: 1.5px dashed #cbd5e1; margin-bottom: 12px; }
+  .invoice-head h4 { font-size: 16px; font-weight: 900; color: var(--navy); margin-top: 6px; }
+  .invoice-head p { font-size: 11px; color: var(--emerald-dark); font-weight: 700; }
+  .inv-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; margin-bottom: 6px; }
+  .inv-row span:first-child { color: var(--muted); flex-shrink: 0; }
+  .inv-row span:last-child { text-align: right; font-weight: 700; color: var(--text); }
+  .inv-items { margin: 10px 0; padding: 10px 0; border-top: 1px dashed #cbd5e1; border-bottom: 1px dashed #cbd5e1; }
+  .inv-item { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; margin-bottom: 5px; }
+  .inv-total { display: flex; justify-content: space-between; font-size: 16px; font-weight: 900; color: var(--navy); margin-top: 8px; }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 82px;
+    transform: translateX(-50%) translateY(16px);
+    z-index: 80;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  @media (min-width: 900px) { .toast { bottom: 24px; } }
+
+  /* ===== PRINT STYLES ===== */
+  @media print {
+    body * { visibility: hidden !important; }
+    #invoicePrintArea, #invoicePrintArea * { visibility: visible !important; }
+    #invoicePrintArea {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      padding: 20px;
+      background: #fff;
+      border: none;
+    }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div style="background:#fef3c7; color:#92400e; font-size:12px; font-weight:700; text-align:center; padding:6px 12px; border-bottom:1px solid #fcd34d;">
+  PROTOTIPE / DEMO &mdash; harga, rekening, QRIS &amp; nomor admin hanya data contoh. Pesanan belum diproses.
+</div>
+
+<!-- ==================== HEADER ==================== -->
+<header class="app-header">
+  <div class="container header-inner">
+    <div class="brand" onclick="switchView('home')">
+      <div class="brand-logo" id="headerLogo"></div>
+      <div class="brand-text">
+        <div class="brand-title">KOPEBI Jember</div>
+        <div class="brand-sub">Dari Anggota, Untuk Anggota</div>
+      </div>
+    </div>
+
+    <nav class="desktop-nav">
+      <button class="nav-link active" data-nav="home" onclick="switchView('home')">Beranda &amp; Katalog</button>
+      <button class="nav-link" data-nav="orders" onclick="switchView('orders')">Pesanan Saya</button>
+      <button class="nav-link" data-nav="account" onclick="switchView('account')">Akun Anggota</button>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn-account" id="headerAccountBtn" onclick="openAuthModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+        <span class="btn-account-label" id="headerAccountLabel">Login / Daftar</span>
+      </button>
+      <button class="btn-cart" onclick="openCartDrawer()" aria-label="Buka Keranjang">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge" id="headerCartBadge">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== MAIN APP CONTENT ==================== -->
+<main class="container">
+
+  <!-- ===== VIEW 1: BERANDA & KATALOG ===== -->
+  <section id="viewHome">
+    <!-- Hero Banner -->
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span class="hero-dot"></span>
+            <span>KOPEBI Jember &bull; Dari Anggota, Untuk Anggota</span>
+          </div>
+          <h1>Koperasi Pegawai Bank Indonesia Jember</h1>
+          <p>Belanja kebutuhan sembako, sewa kendaraan, paket wisata, hingga pengadaan kantor khusus anggota <strong>Pegawai BI Organik</strong>, <strong>Non-Organik</strong>, dan <strong>Pensiunan Pegawai BI (PPBI)</strong> dengan antar area Jember Kota.</p>
+          <div class="hero-btns">
+            <button class="btn btn-gold" onclick="scrollToCatalog()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+              Jelajahi Katalog
+            </button>
+            <button class="btn btn-glass" id="heroAuthBtn" onclick="openAuthModal()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2"/><path d="M15 12h2"/><path d="M7 16h10"/></svg>
+              <span id="heroAuthBtnText">Login Anggota</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-logo-card">
+          <div class="logo-wrap" id="heroLogo"></div>
+          <strong>Koperasi Indonesia</strong>
+          <span>Harga seragam &amp; transparan untuk seluruh anggota</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Benefits Strip -->
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon bi-navy">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+        </div>
+        <div>
+          <strong>Khusus Anggota</strong>
+          <span>Pegawai BI &amp; PPBI</span>
+        </div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon bi-emerald">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        </div>
+        <div>
+          <strong>Kredit Potong Gaji</strong>
+          <span>Khusus Sembako (0%)</span>
+        </div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon bi-amber">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <strong>Antar Jember Kota</strong>
+          <span>KPwBI &amp; 3 Kecamatan</span>
+        </div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon bi-indigo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M18 18h3v3h-3z"/></svg>
+        </div>
+        <div>
+          <strong>Bayar QRIS Instan</strong>
+          <span>&amp; Cash / Transfer Bank</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic Member Status Banner -->
+    <div class="member-banner" id="memberBanner">
+      <div class="member-banner-info" id="memberBannerText">
+        <span class="trust-badge">Dari Anggota, Untuk Anggota</span>
+        <span>Harga seragam &amp; transparan untuk seluruh anggota KOPEBI Jember.</span>
+      </div>
+      <button class="btn btn-primary" style="padding:7px 14px; font-size:12px;" id="memberBannerBtn" onclick="openAuthModal()">Login Anggota</button>
+    </div>
+
+    <!-- Catalog Header & Filter -->
+    <div class="catalog-header" id="catalogAnchor">
+      <div>
+        <h2 class="section-title">Katalog 4 Unit Usaha</h2>
+        <p class="section-sub">Harga seragam &amp; transparan untuk seluruh anggota</p>
+      </div>
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Cari beras, xenia, ijen, snack box..." oninput="renderProducts()">
+      </div>
+    </div>
+
+    <div class="filter-pills" id="filterPills"></div>
+
+    <div class="product-grid" id="productGrid"></div>
+    <div class="empty-state hidden" id="productEmpty">
+      <h3>Produk tidak ditemukan</h3>
+      <p>Coba kata kunci lain atau pilih kategori "Semua Unit".</p>
+      <button class="btn btn-outline" onclick="resetCatalogFilter()">Tampilkan Semua Produk</button>
+    </div>
+  </section>
+
+  <!-- ===== VIEW 2: PESANAN SAYA ===== -->
+  <section id="viewOrders" class="view-section hidden">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+      <div>
+        <h2 class="section-title">Pesanan Saya</h2>
+        <p class="section-sub">Riwayat transaksi &amp; struk digital anggota KOPEBI Jember</p>
+      </div>
+      <button class="btn btn-outline" style="padding:8px 14px; font-size:12.5px;" onclick="switchView('home')">+ Belanja Lagi</button>
+    </div>
+    <div id="ordersList"></div>
+  </section>
+
+  <!-- ===== VIEW 3: AKUN ANGGOTA ===== -->
+  <section id="viewAccount" class="view-section hidden">
+    <h2 class="section-title" style="margin-bottom:4px;">Akun Anggota</h2>
+    <p class="section-sub" style="margin-bottom:14px;">Informasi keanggotaan &amp; hak akses pembayaran KOPEBI Jember</p>
+    <div id="accountContainer"></div>
+  </section>
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <div id="footerLogo"></div>
+      <div>
+        <strong style="font-size:14px; color:var(--navy); display:block;">KOPEBI Jember</strong>
+        <span style="font-size:12px; color:var(--muted); display:block;">Koperasi Pegawai Bank Indonesia Jember &bull; Dari Anggota, Untuk Anggota</span>
+      </div>
+    </div>
+    <div style="font-size:12px; color:var(--muted);">
+      Jl. Gajah Mada No. 244, Kaliwates, Jember &bull; Layanan 08.00–16.00 WIB
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== MOBILE BOTTOM NAV ==================== -->
+<nav class="bottom-nav" aria-label="Navigasi Utama">
+  <button class="bnav-btn active" data-bnav="home" onclick="switchView('home')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>Beranda</span>
+  </button>
+  <button class="bnav-btn" data-bnav="catalog" onclick="switchView('home'); setTimeout(scrollToCatalog, 60);">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+    <span>Katalog</span>
+  </button>
+  <button class="bnav-btn" onclick="openCartDrawer()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    <span class="bnav-badge" id="mobileCartBadge">0</span>
+    <span>Keranjang</span>
+  </button>
+  <button class="bnav-btn" data-bnav="orders" onclick="switchView('orders')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+    <span>Pesanan</span>
+  </button>
+  <button class="bnav-btn" data-bnav="account" onclick="switchView('account')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+    <span>Akun</span>
+  </button>
+</nav>
+
+<!-- ==================== CART DRAWER ==================== -->
+<div class="overlay" id="cartOverlay" onclick="closeCartDrawer()"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Keranjang Belanja">
+  <div class="drawer-head">
+    <div>
+      <h3>Keranjang Belanja</h3>
+      <p id="cartSubtitle">0 item dipilih</p>
+    </div>
+    <button class="icon-close" onclick="closeCartDrawer()" aria-label="Tutup">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="drawer-body">
+    <div id="cartItemsWrap" style="display:flex; flex-direction:column; gap:10px;"></div>
+
+    <div id="checkoutSection" class="hidden" style="display:flex; flex-direction:column; gap:14px; border-top:1px solid var(--border); padding-top:14px;">
+      <!-- Delivery -->
+      <div>
+        <div class="form-label" style="font-size:13px; color:var(--navy); margin-bottom:8px;">Pengiriman Area Jember Kota</div>
+        <div class="form-group">
+          <select id="deliveryArea" class="form-control" onchange="updateCartUI()">
+            <option value="Kantor KPwBI Jember (Jl. Gajah Mada)">Kantor KPwBI Jember (Jl. Gajah Mada) — Gratis</option>
+            <option value="Kecamatan Kaliwates">Kecamatan Kaliwates — Rp 10.000 (Gratis ≥ Rp 150rb)</option>
+            <option value="Kecamatan Sumbersari">Kecamatan Sumbersari — Rp 10.000 (Gratis ≥ Rp 150rb)</option>
+            <option value="Kecamatan Patrang">Kecamatan Patrang — Rp 12.000 (Gratis ≥ Rp 150rb)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <input type="text" id="deliveryAddress" class="form-control" placeholder="Alamat lengkap / ruangan KPwBI *">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <input type="text" id="orderNote" class="form-control" placeholder="Catatan / tgl sewa / jam antar (opsional)">
+        </div>
+      </div>
+
+      <!-- Payment Method -->
+      <div>
+        <div class="form-label" style="font-size:13px; color:var(--navy); margin-bottom:8px;">Metode Pembayaran</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <label class="pay-option selected" id="optQRIS">
+            <input type="radio" name="payMethod" value="QRIS" checked onchange="onPayMethodChange()">
+            <div style="flex:1;">
+              <div class="pay-title"><span>QRIS (Bayar Instan)</span><span class="qris-pill">QRIS</span></div>
+              <div class="pay-desc">Tersedia untuk seluruh anggota (Organik, Non-Organik, PPBI).</div>
+            </div>
+          </label>
+
+          <label class="pay-option" id="optCASH">
+            <input type="radio" name="payMethod" value="CASH" onchange="onPayMethodChange()">
+            <div style="flex:1;">
+              <div class="pay-title"><span>Cash / Transfer Bank</span></div>
+              <div class="pay-desc">Bayar tunai di kasir koperasi atau transfer Mandiri / BNI / BRI a.n. KOPEBI Jember — <strong>123-00-0987654-3</strong> (Simulasi).</div>
+            </div>
+          </label>
+
+          <label class="pay-option" id="optKREDIT">
+            <input type="radio" name="payMethod" value="KREDIT" id="radioKredit" onchange="onPayMethodChange()">
+            <div style="flex:1;">
+              <div class="pay-title">
+                <span>Kredit / Potong Gaji Bulan Depan</span>
+                <span class="mini-cat mini-smb">Khusus Sembako</span>
+              </div>
+              <div class="pay-desc" id="kreditDesc">Memuat status kelayakan...</div>
+              <div class="kredit-warning hidden" id="kreditWarningBox"></div>
+            </div>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-foot hidden" id="cartFooter">
+    <div class="summary-row"><span>Subtotal</span><strong id="sumSubtotal" style="color:var(--text);">Rp 0</strong></div>
+    <div class="summary-row"><span>Ongkir Jember Kota</span><strong id="sumShipping" style="color:var(--text);">Rp 0</strong></div>
+    <div class="summary-total"><span>Total Bayar</span><span id="sumTotal">Rp 0</span></div>
+    <button class="btn btn-primary btn-full" id="checkoutBtn" onclick="handleCheckoutSubmit()">Lanjutkan Pembayaran</button>
+  </div>
+</aside>
+
+<!-- ==================== MODAL: LOGIN / REGISTRASI ==================== -->
+<div class="modal-wrap hidden" id="authModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-head-brand">
+        <div id="authModalLogo"></div>
+        <div>
+          <h3>Login / Registrasi KOPEBI</h3>
+          <p>Dari Anggota, Untuk Anggota — pilih status keanggotaan Anda</p>
+        </div>
+      </div>
+      <button class="icon-close" onclick="closeAuthModal()" aria-label="Tutup">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="tab-switcher" role="tablist">
+        <button type="button" class="tab-btn active" id="tabOrganik" onclick="switchAuthTab('organik')">Pegawai BI<br>(Organik)</button>
+        <button type="button" class="tab-btn" id="tabNonOrganik" onclick="switchAuthTab('non_organik')">Pegawai BI<br>(Non-Organik)</button>
+        <button type="button" class="tab-btn" id="tabPPBI" onclick="switchAuthTab('ppbi')">Pensiunan BI<br>(PPBI)</button>
+      </div>
+
+      <!-- Tab 1: Pegawai BI (Organik) -->
+      <form id="formOrganik" onsubmit="submitOrganik(event)">
+        <div class="tab-info-box">
+          Anggota <strong>Pegawai BI (Organik)</strong> dapat berbelanja seluruh unit usaha. Tersedia pembayaran <strong>QRIS</strong>, <strong>Cash / Transfer Bank</strong>, dan <strong>Kredit / Potong Gaji Bulan Depan</strong> (khusus Sembako).
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nama Lengkap *</label>
+          <input type="text" id="orgName" class="form-control" required placeholder="Contoh: Andi Pratama">
+        </div>
+        <div class="form-group">
+          <label class="form-label">NIP / Nomor Anggota *</label>
+          <input type="text" id="orgNip" class="form-control" required placeholder="Contoh: 10001">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Unit Kerja / Satker</label>
+          <select id="orgSatker" class="form-control">
+            <option value="UIKSP">UIKSP</option>
+            <option value="Seksi Kehumasan">Seksi Kehumasan</option>
+            <option value="Unit Manajemen Intern">Unit Manajemen Intern</option>
+            <option value="Unit Data & Statistik">Unit Data &amp; Statistik</option>
+            <option value="Pengelolaan Uang Rupiah">Pengelolaan Uang Rupiah</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">No. WhatsApp *</label>
+          <input type="tel" id="orgPhone" class="form-control" required placeholder="Contoh: 081234567890">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Lokasi Pengiriman Default</label>
+          <select id="orgArea" class="form-control">
+            <option value="Kantor KPwBI Jember (Jl. Gajah Mada)">Kantor KPwBI Jember (Jl. Gajah Mada)</option>
+            <option value="Kecamatan Kaliwates">Kaliwates</option>
+            <option value="Kecamatan Sumbersari">Sumbersari</option>
+            <option value="Kecamatan Patrang">Patrang</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Alamat Lengkap / Ruangan *</label>
+          <textarea id="orgAddress" class="form-control" required placeholder="Contoh: Lantai 2 Ruang UIKSP atau alamat rumah di Jember Kota"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-full">Masuk sebagai Pegawai Organik</button>
+          <button type="button" class="btn btn-outline btn-full" onclick="fillDemoOrganik()">Isi Demo Pegawai Organik</button>
+        </div>
+      </form>
+
+      <!-- Tab 2: Pegawai BI (Non-Organik) -->
+      <form id="formNonOrganik" class="hidden" onsubmit="submitNonOrganik(event)">
+        <div class="tab-info-box">
+          Anggota <strong>Pegawai BI (Non-Organik)</strong> dapat berbelanja seluruh unit usaha. Tersedia pembayaran <strong>QRIS</strong>, <strong>Cash / Transfer Bank</strong>, dan <strong>Kredit / Potong Gaji Bulan Depan</strong> (khusus Sembako).
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nama Lengkap *</label>
+          <input type="text" id="nonName" class="form-control" required placeholder="Contoh: Budi Santoso">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Perusahaan / Sub-Kategori *</label>
+          <select id="nonCompany" class="form-control" required>
+            <option value="PT. Nawakara">PT. Nawakara</option>
+            <option value="PT. SIMGROUP">PT. SIMGROUP</option>
+            <option value="PT. Bumi Daya Plaza">PT. Bumi Daya Plaza</option>
+            <option value="Teknisi">Teknisi</option>
+            <option value="Swakelola">Swakelola</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ID Pegawai / No. Anggota *</label>
+          <input type="text" id="nonId" class="form-control" required placeholder="Contoh: NWK-2041">
+        </div>
+        <div class="form-group">
+          <label class="form-label">No. WhatsApp *</label>
+          <input type="tel" id="nonPhone" class="form-control" required placeholder="Contoh: 081234567892">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Lokasi Pengiriman Default</label>
+          <select id="nonArea" class="form-control">
+            <option value="Kantor KPwBI Jember (Jl. Gajah Mada)">Kantor KPwBI Jember (Jl. Gajah Mada)</option>
+            <option value="Kecamatan Kaliwates">Kaliwates</option>
+            <option value="Kecamatan Sumbersari">Sumbersari</option>
+            <option value="Kecamatan Patrang">Patrang</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Alamat Lengkap / Pos Tugas *</label>
+          <textarea id="nonAddress" class="form-control" required placeholder="Contoh: Pos Pengamanan Utama KPwBI Jember"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-full">Masuk sebagai Pegawai Non-Organik</button>
+          <button type="button" class="btn btn-outline btn-full" onclick="fillDemoNonOrganik()">Isi Demo Non-Organik</button>
+        </div>
+      </form>
+
+      <!-- Tab 3: Pensiunan Pegawai BI (PPBI) -->
+      <form id="formPPBI" class="hidden" onsubmit="submitPPBI(event)">
+        <div class="tab-info-box info-ppbi">
+          Anggota <strong>Pensiunan Pegawai BI (PPBI)</strong> merupakan bagian dari keluarga besar KOPEBI Jember dan dapat berbelanja seluruh unit usaha dengan pembayaran <strong>QRIS</strong> atau <strong>Cash / Transfer Bank</strong>.
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nama Lengkap *</label>
+          <input type="text" id="ppbiName" class="form-control" required placeholder="Contoh: Drs. Hendro Wijaya">
+        </div>
+        <div class="form-group">
+          <label class="form-label">No. Anggota PPBI / NIP Pensiun *</label>
+          <input type="text" id="ppbiId" class="form-control" required placeholder="Contoh: PPBI-19940315">
+        </div>
+        <div class="form-group">
+          <label class="form-label">No. WhatsApp *</label>
+          <input type="tel" id="ppbiPhone" class="form-control" required placeholder="Contoh: 081234567893">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Kecamatan di Jember Kota *</label>
+          <select id="ppbiArea" class="form-control" required>
+            <option value="Kecamatan Kaliwates">Kaliwates</option>
+            <option value="Kecamatan Sumbersari">Sumbersari</option>
+            <option value="Kecamatan Patrang">Patrang</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Alamat Rumah *</label>
+          <textarea id="ppbiAddress" class="form-control" required placeholder="Contoh: Jl. Kalimantan No. 18"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-emerald btn-full">Masuk / Daftar Anggota PPBI</button>
+          <button type="button" class="btn btn-outline btn-full" onclick="fillDemoPPBI()">Isi Demo PPBI</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: QRIS SIMULATION ==================== -->
+<div class="modal-wrap hidden" id="qrisModal">
+  <div class="modal-card" style="max-width:400px; text-align:center;">
+    <div class="modal-head">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span class="qris-pill">QRIS</span>
+        <h3>Pembayaran QRIS</h3>
+      </div>
+      <button class="icon-close" onclick="closeQrisModal()" aria-label="Tutup">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <strong style="font-size:15px; color:var(--navy); display:block;">QRIS — KOPEBI Jember</strong>
+      <span style="font-size:11px; color:var(--muted); display:block; margin-bottom:10px;">NMID: ID10202600000188 [Simulasi]</span>
+
+      <div class="timer-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Batas waktu: <span id="qrisTimer">15:00</span></span>
+      </div>
+
+      <div class="qris-box" id="qrisSvgContainer"></div>
+
+      <div style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:10px; margin-bottom:14px;">
+        <div style="font-size:11.5px; color:var(--muted);" id="qrisOrderIdLabel">KPB-000000</div>
+        <div style="font-size:22px; font-weight:900; color:var(--navy);" id="qrisAmountLabel">Rp 0</div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-emerald btn-full" onclick="confirmQrisPaid('paid')">Simulasi Pembayaran Berhasil</button>
+        <button class="btn btn-outline btn-full" onclick="confirmQrisPaid('pending')">Bayar Nanti / Simpan Pesanan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: DIGITAL INVOICE ==================== -->
+<div class="modal-wrap hidden" id="invoiceModal">
+  <div class="modal-card" style="max-width:460px;">
+    <div class="modal-head no-print">
+      <h3>Struk / Invoice Digital</h3>
+      <button class="icon-close" onclick="closeInvoiceModal()" aria-label="Tutup">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="invoice-paper" id="invoicePrintArea"></div>
+      <div class="form-actions no-print">
+        <a id="invoiceWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-emerald btn-full">Kirim ke WhatsApp Admin</a>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button class="btn btn-outline" onclick="window.print()">Cetak / Simpan PDF</button>
+          <button class="btn btn-primary" onclick="closeInvoiceModal()">Selesai</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TOAST ==================== -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// ==================== SAFE STORAGE HELPERS ====================
+function safeGet(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+function safeSet(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+}
+function safeRemove(key) {
+  try { localStorage.removeItem(key); } catch (e) {}
+}
+function escapeHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+function formatRp(num) {
+  return 'Rp ' + Math.round(Number(num) || 0).toLocaleString('id-ID');
+}
+
+// ==================== OFFICIAL LOGO KOPERASI INDONESIA (TRANSPARENT SVG) ====================
+function renderKoperasiLogo(size = 44) {
+  const uid = 'kpl-' + Math.floor(Math.random() * 1000000);
+  return `
+  <svg width="${size}" height="${size}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Koperasi Indonesia">
+    <defs>
+      <clipPath id="${uid}-q">
+        <circle cx="100" cy="96" r="62"/>
+      </clipPath>
+      <path id="${uid}-rib" d="M 46 158 Q 100 183 154 158"/>
+    </defs>
+
+    <!-- 4 Quadrants Red & White -->
+    <g clip-path="url(#${uid}-q)">
+      <rect x="38" y="34" width="62" height="62" fill="#ffffff"/>
+      <rect x="100" y="34" width="62" height="62" fill="#d92626"/>
+      <rect x="38" y="96" width="62" height="62" fill="#d92626"/>
+      <rect x="100" y="96" width="62" height="62" fill="#ffffff"/>
+    </g>
+    <circle cx="100" cy="96" r="62" fill="none" stroke="#111827" stroke-width="2.2"/>
+
+    <!-- Top Notched Yellow Gear Wheel -->
+    <path d="M40 72 L32 67 L38 56 L47 60 L54 51 L48 42 L59 34 L66 42 L77 37 L74 27 L87 23 L91 33 L103 33 L106 23 L120 26 L118 36 L129 41 L136 33 L147 41 L141 50 L149 59 L158 55 L164 66 L156 72 L150 74 L145 64 L137 56 L127 49 L115 44 L100 42 L85 44 L73 49 L63 56 L55 64 L50 74 Z" fill="#ffdf00" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- 5 Linked Yellow Chain Ovals (Left Arc) -->
+    <g fill="none" stroke="#111827" stroke-width="6.5">
+      <ellipse cx="43" cy="83" rx="6.5" ry="12" transform="rotate(20 43 83)"/>
+      <ellipse cx="36" cy="103" rx="6.5" ry="12" transform="rotate(7 36 103)"/>
+      <ellipse cx="36" cy="123" rx="6.5" ry="12" transform="rotate(-8 36 123)"/>
+      <ellipse cx="42" cy="142" rx="6.5" ry="12" transform="rotate(-24 42 142)"/>
+      <ellipse cx="52" cy="158" rx="6" ry="10.5" transform="rotate(-40 52 158)"/>
+    </g>
+    <g fill="none" stroke="#ffdf00" stroke-width="3.4">
+      <ellipse cx="43" cy="83" rx="6.5" ry="12" transform="rotate(20 43 83)"/>
+      <ellipse cx="36" cy="103" rx="6.5" ry="12" transform="rotate(7 36 103)"/>
+      <ellipse cx="36" cy="123" rx="6.5" ry="12" transform="rotate(-8 36 123)"/>
+      <ellipse cx="42" cy="142" rx="6.5" ry="12" transform="rotate(-24 42 142)"/>
+      <ellipse cx="52" cy="158" rx="6" ry="10.5" transform="rotate(-40 52 158)"/>
+    </g>
+
+    <!-- Right Arc: Paddy & Cotton -->
+    <path d="M158 72 C173 95, 173 130, 148 158" fill="none" stroke="#0b8c42" stroke-width="3.8" stroke-linecap="round"/>
+    <!-- Yellow Paddy Grains (Outer Right) -->
+    <g fill="#ffdf00" stroke="#111827" stroke-width="1.2">
+      <ellipse cx="166" cy="79" rx="3.8" ry="8" transform="rotate(-16 166 79)"/>
+      <ellipse cx="171" cy="92" rx="3.8" ry="8.5" transform="rotate(-6 171 92)"/>
+      <ellipse cx="173" cy="106" rx="3.8" ry="8.5" transform="rotate(6 173 106)"/>
+      <ellipse cx="171" cy="121" rx="3.8" ry="8.5" transform="rotate(18 171 121)"/>
+      <ellipse cx="166" cy="135" rx="3.8" ry="8.5" transform="rotate(28 166 135)"/>
+      <ellipse cx="159" cy="148" rx="3.8" ry="8" transform="rotate(38 159 148)"/>
+    </g>
+    <!-- White Cotton Puffs (Inner Right) -->
+    <g fill="#ffffff" stroke="#0b8c42" stroke-width="1.6">
+      <circle cx="156" cy="83" r="4.8"/>
+      <circle cx="159" cy="97" r="5"/>
+      <circle cx="159" cy="112" r="5"/>
+      <circle cx="156" cy="127" r="4.8"/>
+      <circle cx="150" cy="141" r="4.6"/>
+    </g>
+
+    <!-- Lush Green Banyan Tree -->
+    <path d="M100 58 C78 58, 62 72, 61 92 C60 105, 65 117, 68 122 C69 109, 73 103, 77 104 C80 105, 80 116, 82 121 C85 113, 87 103, 92 103 L93 128 C86 129, 75 130, 71 135 C67 140, 72 146, 80 144 C86 142, 92 138, 96 139 L100 148 L104 139 C108 138, 114 142, 120 144 C128 146, 133 140, 129 135 C125 130, 114 129, 107 128 L108 103 C113 103, 115 113, 118 121 C120 116, 120 105, 123 104 C127 103, 131 109, 132 122 C135 117, 140 105, 139 92 C138 72, 122 58, 100 58 Z" fill="#0b8c42" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Balance Scale Beam & Pans -->
+    <line x1="69" y1="62" x2="131" y2="62" stroke="#111827" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="69" y1="62" x2="131" y2="62" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+    <!-- Left Pan -->
+    <line x1="69" y1="62" x2="62" y2="79" stroke="#111827" stroke-width="1.3"/>
+    <line x1="69" y1="62" x2="76" y2="79" stroke="#111827" stroke-width="1.3"/>
+    <path d="M60 79 Q69 87 78 79 Z" fill="#ffdf00" stroke="#111827" stroke-width="1.4"/>
+    <!-- Right Pan -->
+    <line x1="131" y1="62" x2="124" y2="79" stroke="#111827" stroke-width="1.3"/>
+    <line x1="131" y1="62" x2="138" y2="79" stroke="#111827" stroke-width="1.3"/>
+    <path d="M122 79 Q131 87 140 79 Z" fill="#ffdf00" stroke="#111827" stroke-width="1.4"/>
+
+    <!-- Center Black Star Shield -->
+    <path d="M88 47 H112 V62 Q112 72 100 78 Q88 72 88 62 Z" fill="#111827" stroke="#ffffff" stroke-width="2.2"/>
+    <path d="M88 47 H112 V62 Q112 72 100 78 Q88 72 88 62 Z" fill="none" stroke="#111827" stroke-width="1"/>
+    <polygon points="100,52 102.6,58.8 109.8,59 104,63.2 106,70 100,66 94,70 96,63.2 90.2,59 97.4,58.8" fill="#ffdf00"/>
+
+    <!-- Bottom Curved Golden Ribbon -->
+    <path d="M40 144 L54 152 L48 166 L34 157 L41 153 Z" fill="#ffdf00" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M160 144 L146 152 L152 166 L166 157 L159 153 Z" fill="#ffdf00" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M44 148 Q100 174 156 148 L153 166 Q100 192 47 166 Z" fill="#ffdf00" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+    <text font-family="Arial, sans-serif" font-size="9.2" font-weight="900" fill="#111827" letter-spacing="0.45">
+      <textPath href="#${uid}-rib" startOffset="50%" text-anchor="middle">KOPERASI INDONESIA</textPath>
+    </text>
+  </svg>`;
+}
+
+// ==================== PRODUCT VECTOR THUMBNAILS ====================
+function getProductSvg(iconType) {
+  const icons = {
+    rice: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><path d="M18 16h28l4 36a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6l4-36Z" fill="#fff" stroke="#0f2d5e" stroke-width="2.5"/><path d="M18 16c0-4 6-6 14-6s14 2 14 6" stroke="#d97706" stroke-width="3"/><rect x="20" y="28" width="24" height="14" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2"/><text x="32" y="38" font-size="8" font-weight="900" fill="#065f46" text-anchor="middle">5 KG</text></svg>`,
+    oil: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><path d="M22 14h20l4 10v28a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V24l4-10Z" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/><rect x="27" y="8" width="10" height="6" rx="2" fill="#dc2626"/><circle cx="32" cy="39" r="9" fill="#f59e0b"/><path d="M32 33c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8Z" fill="#fff"/></svg>`,
+    sugar: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><rect x="16" y="14" width="32" height="42" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/><rect x="22" y="26" width="20" height="14" rx="3" fill="#fff" stroke="#1d4ed8" stroke-width="1.8"/><text x="32" y="36" font-size="8" font-weight="900" fill="#1e40af" text-anchor="middle">1 KG</text></svg>`,
+    eggs: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><rect x="10" y="34" width="44" height="18" rx="6" fill="#fed7aa" stroke="#c2410c" stroke-width="2.2"/><ellipse cx="22" cy="30" rx="8" ry="11" fill="#fff7ed" stroke="#b45309" stroke-width="2"/><ellipse cx="32" cy="27" rx="8" ry="11" fill="#ffedd5" stroke="#b45309" stroke-width="2"/><ellipse cx="42" cy="30" rx="8" ry="11" fill="#fff7ed" stroke="#b45309" stroke-width="2"/></svg>`,
+    coffee: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><path d="M16 14h32l-3 42H19l-3-42Z" fill="#78350f" stroke="#451a03" stroke-width="2.5"/><ellipse cx="32" cy="35" rx="9" ry="12" fill="#d97706"/><path d="M32 23c-3 6 3 16 0 24" stroke="#451a03" stroke-width="2"/></svg>`,
+    bundle: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><rect x="10" y="24" width="44" height="30" rx="6" fill="#10b981" stroke="#065f46" stroke-width="2.5"/><rect x="14" y="14" width="14" height="14" rx="3" fill="#fde68a" stroke="#b45309" stroke-width="2"/><rect x="30" y="10" width="16" height="18" rx="3" fill="#fff" stroke="#0f2d5e" stroke-width="2"/><path d="M10 34h44" stroke="#065f46" stroke-width="2"/></svg>`,
+    car: `<svg width="70" height="68" viewBox="0 0 64 64" fill="none"><path d="M10 36l6-14h32l6 14v12a3 3 0 0 1-3 3h-5v-4H18v4h-5a3 3 0 0 1-3-3V36Z" fill="#1d4ed8" stroke="#0f2d5e" stroke-width="2.4"/><path d="M18 24l-4 10h36l-4-10H18Z" fill="#dbeafe"/><circle cx="19" cy="48" r="5" fill="#0f172a"/><circle cx="45" cy="48" r="5" fill="#0f172a"/><rect x="13" y="38" width="8" height="4" rx="2" fill="#fde047"/><rect x="43" y="38" width="8" height="4" rx="2" fill="#fde047"/></svg>`,
+    innova: `<svg width="70" height="68" viewBox="0 0 64 64" fill="none"><path d="M8 36l7-16h34l7 16v12a3 3 0 0 1-3 3h-5v-4H16v4h-5a3 3 0 0 1-3-3V36Z" fill="#0f2d5e" stroke="#0a1f42" stroke-width="2.4"/><path d="M17 22l-5 11h40l-5-11H17Z" fill="#bfdbfe"/><circle cx="18" cy="48" r="5.2" fill="#334155"/><circle cx="46" cy="48" r="5.2" fill="#334155"/><rect x="11" y="38" width="9" height="4" rx="2" fill="#fff"/></svg>`,
+    hiace: `<svg width="72" height="68" viewBox="0 0 64 64" fill="none"><rect x="6" y="18" width="52" height="30" rx="6" fill="#e2e8f0" stroke="#0f2d5e" stroke-width="2.4"/><rect x="11" y="23" width="12" height="10" rx="2" fill="#38bdf8"/><rect x="26" y="23" width="12" height="10" rx="2" fill="#38bdf8"/><rect x="41" y="23" width="12" height="10" rx="2" fill="#38bdf8"/><circle cx="17" cy="48" r="5.5" fill="#0f172a"/><circle cx="47" cy="48" r="5.5" fill="#0f172a"/></svg>`,
+    moto: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><circle cx="16" cy="46" r="8" fill="#0f172a"/><circle cx="48" cy="46" r="8" fill="#0f172a"/><path d="M16 46l8-16h16l8 16" stroke="#dc2626" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 22l6 8" stroke="#0f2d5e" stroke-width="4" stroke-linecap="round"/></svg>`,
+    airport: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><path d="M8 38l18-6 12-18 5 1-6 17 16-4 4 4-14 8-2 12-5 1-2-11-16 6-4-4Z" fill="#0f2d5e"/><path d="M10 52h44" stroke="#059669" stroke-width="3" stroke-dasharray="4 4"/></svg>`,
+    ijen: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><path d="M6 52L24 18l10 14 8-12 16 32H6Z" fill="#0d7a5f" stroke="#065f46" stroke-width="2.2"/><ellipse cx="32" cy="28" rx="9" ry="4" fill="#38bdf8"/><circle cx="48" cy="14" r="5" fill="#fde047"/></svg>`,
+    beach: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><circle cx="46" cy="16" r="7" fill="#f59e0b"/><path d="M6 42q14-8 26 0t26 0v14H6V42Z" fill="#0284c7"/><path d="M6 48q16-6 30 2t22-2v8H6v-8Z" fill="#fde68a"/><path d="M18 44l4-24" stroke="#78350f" stroke-width="3.5"/><path d="M22 20c-8-4-12 2-12 2M22 20c8-4 12 2 12 2" stroke="#059669" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+    bromo: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="20" r="10" fill="#fb923c"/><path d="M6 52L22 24l10 12 10-16 16 32H6Z" fill="#0f2d5e"/><path d="M18 32l4-8 4 8" fill="#cbd5e1"/></svg>`,
+    cocoa: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><ellipse cx="32" cy="34" rx="16" ry="20" fill="#92400e" stroke="#451a03" stroke-width="2.5"/><path d="M32 14v40M21 26q11 8 22 0M21 42q11-8 22 0" stroke="#fde68a" stroke-width="2"/></svg>`,
+    atk: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><rect x="12" y="20" width="40" height="32" rx="5" fill="#fff" stroke="#0f2d5e" stroke-width="2.5"/><rect x="18" y="12" width="28" height="12" rx="3" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/><line x1="20" y1="34" x2="44" y2="34" stroke="#64748b" stroke-width="2.5"/><line x1="20" y1="42" x2="36" y2="42" stroke="#64748b" stroke-width="2.5"/></svg>`,
+    snack: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><rect x="10" y="26" width="44" height="26" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/><path d="M10 26l8-10h28l8 10H10Z" fill="#f59e0b" stroke="#b45309" stroke-width="2"/><circle cx="26" cy="39" r="5" fill="#78350f"/><circle cx="39" cy="39" r="5" fill="#ec4899"/></svg>`,
+    meal: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><rect x="10" y="18" width="44" height="34" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/><circle cx="24" cy="35" r="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><rect x="36" y="26" width="12" height="8" rx="2" fill="#f97316"/><rect x="36" y="38" width="12" height="7" rx="2" fill="#10b981"/></svg>`,
+    bag: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><path d="M16 22h32l4 32H12l4-32Z" fill="#1d4ed8" stroke="#0f2d5e" stroke-width="2.4"/><path d="M24 22v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#0f2d5e" stroke-width="2.6"/><circle cx="32" cy="38" r="6" fill="#fde047"/></svg>`,
+    water: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><rect x="10" y="22" width="44" height="30" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.4"/><path d="M10 34h44" stroke="#0284c7" stroke-width="2"/><path d="M32 28c4 5 5 8 5 10a5 5 0 0 1-10 0c0-2 1-5 5-10Z" fill="#0284c7"/></svg>`
+  };
+  return icons[iconType] || icons.bundle;
+}
+
+// ==================== 20 REALISTIC PRODUCTS ====================
+const PRODUCTS = [
+  // Sembako (Minimarket) — 6 items
+  { id: 'smb-1', category: 'Sembako', name: 'Beras Premium Pandan Wangi 5 kg', spec: 'Pulut pulen & harum, kemasan sak segel', price: 76000, unit: '/sak', icon: 'rice', bg: 'bg-sembako' },
+  { id: 'smb-2', category: 'Sembako', name: 'Minyak Goreng Pouch 2 Liter', spec: 'Minyak sawit jernih 2x penyaringan', price: 36000, unit: '/pouch', icon: 'oil', bg: 'bg-sembako' },
+  { id: 'smb-3', category: 'Sembako', name: 'Gula Pasir Kristal Putih 1 kg', spec: 'Gula tebu lokal pilihan bersih', price: 17500, unit: '/kg', icon: 'sugar', bg: 'bg-sembako' },
+  { id: 'smb-4', category: 'Sembako', name: 'Telur Ayam Negeri Segar 1 kg', spec: 'Kualitas segar langsung dari peternak', price: 28000, unit: '/kg', icon: 'eggs', bg: 'bg-sembako' },
+  { id: 'smb-5', category: 'Sembako', name: 'Kopi Robusta Asli Jember 250 g', spec: 'Roast medium, bubuk halus khas Jember', price: 32000, unit: '/bungkus', icon: 'coffee', bg: 'bg-sembako' },
+  { id: 'smb-6', category: 'Sembako', name: 'Paket Sembako Bulanan Keluarga', spec: 'Beras 5kg, Minyak 2L, Gula 1kg, Mie 5 pcs, Teh', price: 149000, unit: '/paket', icon: 'bundle', bg: 'bg-sembako' },
+
+  // Sewa Kendaraan — 5 items
+  { id: 'swk-1', category: 'Sewa Kendaraan', name: 'Daihatsu Xenia / Avanza AT', spec: 'Lepas kunci 24 jam, bersih & terawat', price: 350000, unit: '/hari', icon: 'car', bg: 'bg-sewa' },
+  { id: 'swk-2', category: 'Sewa Kendaraan', name: 'Toyota Innova Reborn + Driver', spec: '12 jam dalam kota, nyaman & lega', price: 750000, unit: '/paket', icon: 'innova', bg: 'bg-sewa' },
+  { id: 'swk-3', category: 'Sewa Kendaraan', name: 'Toyota Hiace Commuter 14 Seat', spec: 'Termasuk driver profesional untuk rombongan', price: 1350000, unit: '/hari', icon: 'hiace', bg: 'bg-sewa' },
+  { id: 'swk-4', category: 'Sewa Kendaraan', name: 'Motor Honda Vario 160', spec: 'Harian 24 jam, 2 helm & jas hujan', price: 95000, unit: '/hari', icon: 'moto', bg: 'bg-sewa' },
+  { id: 'swk-5', category: 'Sewa Kendaraan', name: 'Antar-Jemput Bandara / Stasiun', spec: 'Layanan drop-off area Jember Kota', price: 120000, unit: '/trip', icon: 'airport', bg: 'bg-sewa' },
+
+  // Paket Wisata — 4 items
+  { id: 'wst-1', category: 'Paket Wisata', name: 'Paket Wisata Kawah Ijen Blue Fire', spec: 'Transport PP, tiket, guide & masker', price: 425000, unit: '/pax', icon: 'ijen', bg: 'bg-wisata' },
+  { id: 'wst-2', category: 'Paket Wisata', name: 'Paket Pantai Papuma & Payangan', spec: 'Fullday tour, makan siang & dokumentasi', price: 265000, unit: '/pax', icon: 'beach', bg: 'bg-wisata' },
+  { id: 'wst-3', category: 'Paket Wisata', name: 'Paket Bromo Sunrise dari Jember', spec: 'Jeep 4x4, penanjakan & sarapan pagi', price: 590000, unit: '/pax', icon: 'bromo', bg: 'bg-wisata' },
+  { id: 'wst-4', category: 'Paket Wisata', name: 'Wisata Edukasi Kopi & Cokelat', spec: 'Puslitkoka Jember, tur kebun & tester', price: 210000, unit: '/pax', icon: 'cocoa', bg: 'bg-wisata' },
+
+  // Pengadaan Lainnya — 5 items
+  { id: 'pgd-1', category: 'Pengadaan Lainnya', name: 'Paket ATK & Kertas HVS A4 80gsm', spec: '2 rim HVS A4 + 1 box pulpen standar', price: 135000, unit: '/paket', icon: 'atk', bg: 'bg-pengadaan' },
+  { id: 'pgd-2', category: 'Pengadaan Lainnya', name: 'Snack Box Rapat Premium', spec: 'Isi 4 kue segar pilihan + air mineral', price: 18000, unit: '/box', icon: 'snack', bg: 'bg-pengadaan' },
+  { id: 'pgd-3', category: 'Pengadaan Lainnya', name: 'Nasi Kotak Menu Nusantara', spec: 'Nasi, lauk utama, sayur, sambal & buah', price: 35000, unit: '/box', icon: 'meal', bg: 'bg-pengadaan' },
+  { id: 'pgd-4', category: 'Pengadaan Lainnya', name: 'Goodie Bag & Merchandise Custom', spec: 'Per 10 pcs, sablon logo acara/satker', price: 250000, unit: '/10 pcs', icon: 'bag', bg: 'bg-pengadaan' },
+  { id: 'pgd-5', category: 'Pengadaan Lainnya', name: 'Air Mineral Kardus 220ml', spec: 'Isi 48 cup higienis siap rapat', price: 28000, unit: '/dus', icon: 'water', bg: 'bg-pengadaan' }
+];
+
+const FILTER_CATS = [
+  { key: 'Semua', label: 'Semua Unit (20)' },
+  { key: 'Sembako', label: 'Sembako (6)' },
+  { key: 'Sewa Kendaraan', label: 'Sewa Kendaraan (5)' },
+  { key: 'Paket Wisata', label: 'Paket Wisata (4)' },
+  { key: 'Pengadaan Lainnya', label: 'Pengadaan Lainnya (5)' }
+];
+
+const ADMIN_WA = '6281234567890';
+
+// ==================== APP STATE ====================
+let activeView = 'home';
+let activeCategory = 'Semua';
+let user = safeGet('kopebi_v2_user', null);
+let cart = safeGet('kopebi_v2_cart', []);
+let orders = safeGet('kopebi_v2_orders', []);
+let pendingQrisOrder = null;
+let qrisInterval = null;
+let toastTimer = null;
+
+// ==================== USER HELPERS ====================
+function getUserRoleBadgeHtml(u) {
+  if (!u) return '';
+  if (u.role === 'organik') {
+    return `<span class="role-pill role-organik">Pegawai BI (Organik) &bull; NIP: ${escapeHtml(u.memberId)}</span>`;
+  }
+  if (u.role === 'non_organik') {
+    return `<span class="role-pill role-nonorganik">Pegawai BI (Non-Organik) &bull; ${escapeHtml(u.company)}</span>`;
+  }
+  return `<span class="role-pill role-ppbi">Pensiunan Pegawai BI (PPBI) &bull; No. PPBI: ${escapeHtml(u.memberId)}</span>`;
+}
+function getUserRolePlain(u) {
+  if (!u) return '';
+  if (u.role === 'organik') return `Pegawai BI (Organik) - NIP: ${u.memberId}`;
+  if (u.role === 'non_organik') return `Pegawai BI (Non-Organik) - ${u.company} - ID: ${u.memberId}`;
+  return `Pensiunan Pegawai BI (PPBI) - No. PPBI: ${u.memberId}`;
+}
+function isCreditEligibleUser(u) {
+  return Boolean(u && (u.role === 'organik' || u.role === 'non_organik'));
+}
+
+// ==================== INITIALIZATION ====================
+function initApp() {
+  document.getElementById('headerLogo').innerHTML = renderKoperasiLogo(42);
+  document.getElementById('heroLogo').innerHTML = renderKoperasiLogo(76);
+  document.getElementById('authModalLogo').innerHTML = renderKoperasiLogo(40);
+  document.getElementById('footerLogo').innerHTML = renderKoperasiLogo(42);
+  document.getElementById('qrisSvgContainer').innerHTML = renderDeterministicQR();
+
+  renderFilterPills();
+  renderProducts();
+  updateAuthUI();
+  updateCartUI();
+  renderOrders();
+  renderAccountView();
+}
+
+// ==================== NAVIGATION ====================
+function switchView(view) {
+  activeView = view;
+  document.getElementById('viewHome').classList.toggle('hidden', view !== 'home');
+  document.getElementById('viewOrders').classList.toggle('hidden', view !== 'orders');
+  document.getElementById('viewAccount').classList.toggle('hidden', view !== 'account');
+
+  document.querySelectorAll('.nav-link').forEach(el => {
+    el.classList.toggle('active', el.dataset.nav === view);
+  });
+  document.querySelectorAll('.bnav-btn').forEach(el => {
+    el.classList.toggle('active', el.dataset.bnav === view);
+  });
+
+  if (view === 'orders') renderOrders();
+  if (view === 'account') renderAccountView();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function scrollToCatalog() {
+  const el = document.getElementById('catalogAnchor');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ==================== CATALOG ====================
+function renderFilterPills() {
+  const wrap = document.getElementById('filterPills');
+  wrap.innerHTML = FILTER_CATS.map(c =>
+    `<button class="filter-pill ${activeCategory === c.key ? 'active' : ''}" onclick="setCategory('${c.key}')">${c.label}</button>`
+  ).join('');
+}
+
+function setCategory(cat) {
+  activeCategory = cat;
+  renderFilterPills();
+  renderProducts();
+}
+
+function resetCatalogFilter() {
+  activeCategory = 'Semua';
+  document.getElementById('searchInput').value = '';
+  renderFilterPills();
+  renderProducts();
+}
+
+function renderProducts() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const list = PRODUCTS.filter(p => {
+    const matchCat = activeCategory === 'Semua' || p.category === activeCategory;
+    const matchQ = !q || p.name.toLowerCase().includes(q) || p.spec.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  const grid = document.getElementById('productGrid');
+  const empty = document.getElementById('productEmpty');
+  if (list.length === 0) {
+    grid.innerHTML = '';
+    empty.classList.remove('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+
+  grid.innerHTML = list.map(p => {
+    const inCart = cart.find(i => i.id === p.id);
+    const qty = inCart ? inCart.qty : 0;
+    const isSembako = p.category === 'Sembako';
+
+    return `
+      <article class="product-card">
+        <div class="product-thumb ${p.bg}">
+          <div class="thumb-badges">
+            <span class="cat-tag">${escapeHtml(p.category)}</span>
+            ${isSembako ? `<span class="kredit-tag">Bisa Kredit</span>` : ''}
+          </div>
+          ${getProductSvg(p.icon)}
+        </div>
+        <div class="product-body">
+          <div class="product-name">${escapeHtml(p.name)}</div>
+          <div class="product-spec">${escapeHtml(p.spec)}</div>
+          <div class="product-footer">
+            <div>
+              <span class="product-price">${formatRp(p.price)}</span>
+              <span class="product-unit">${escapeHtml(p.unit)}</span>
+            </div>
+            ${qty > 0 ? `
+              <div class="stepper">
+                <button onclick="changeQty('${p.id}', -1)" aria-label="Kurangi">−</button>
+                <span>${qty}</span>
+                <button onclick="changeQty('${p.id}', 1)" aria-label="Tambah">+</button>
+              </div>
+            ` : `
+              <button class="btn-add" onclick="addToCart('${p.id}')">+ Tambah</button>
+            `}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+// ==================== AUTH MODAL ====================
+function openAuthModal(tab) {
+  document.getElementById('authModal').classList.remove('hidden');
+  const defaultTab = tab || (user ? user.role : 'organik');
+  switchAuthTab(defaultTab);
+}
+function closeAuthModal() {
+  document.getElementById('authModal').classList.add('hidden');
+}
+
+function switchAuthTab(tab) {
+  document.getElementById('tabOrganik').classList.toggle('active', tab === 'organik');
+  document.getElementById('tabNonOrganik').classList.toggle('active', tab === 'non_organik');
+  document.getElementById('tabPPBI').classList.toggle('active', tab === 'ppbi');
+  document.getElementById('tabPPBI').classList.toggle('tab-ppbi', tab === 'ppbi');
+
+  document.getElementById('formOrganik').classList.toggle('hidden', tab !== 'organik');
+  document.getElementById('formNonOrganik').classList.toggle('hidden', tab !== 'non_organik');
+  document.getElementById('formPPBI').classList.toggle('hidden', tab !== 'ppbi');
+}
+
+function fillDemoOrganik() {
+  document.getElementById('orgName').value = 'Andi Pratama';
+  document.getElementById('orgNip').value = '10001';
+  document.getElementById('orgSatker').value = 'UIKSP';
+  document.getElementById('orgPhone').value = '081234567890';
+  document.getElementById('orgArea').value = 'Kantor KPwBI Jember (Jl. Gajah Mada)';
+  document.getElementById('orgAddress').value = 'Ruang UIKSP KPwBI Jember';
+}
+function fillDemoNonOrganik() {
+  document.getElementById('nonName').value = 'Budi Santoso';
+  document.getElementById('nonCompany').value = 'PT. Nawakara';
+  document.getElementById('nonId').value = 'NWK-2041';
+  document.getElementById('nonPhone').value = '081234567892';
+  document.getElementById('nonArea').value = 'Kantor KPwBI Jember (Jl. Gajah Mada)';
+  document.getElementById('nonAddress').value = 'Pos Pengamanan Utama KPwBI Jember';
+}
+function fillDemoPPBI() {
+  document.getElementById('ppbiName').value = 'Drs. Hendro Wijaya';
+  document.getElementById('ppbiId').value = 'PPBI-19940315';
+  document.getElementById('ppbiPhone').value = '081234567893';
+  document.getElementById('ppbiArea').value = 'Kecamatan Sumbersari';
+  document.getElementById('ppbiAddress').value = 'Jl. Kalimantan No. 18';
+}
+
+function saveUserSession(newUser, toastMsg) {
+  user = newUser;
+  safeSet('kopebi_v2_user', user);
+  // Pre-fill checkout delivery
+  if (user.defaultArea) document.getElementById('deliveryArea').value = user.defaultArea;
+  if (user.address) document.getElementById('deliveryAddress').value = user.address;
+  closeAuthModal();
+  updateAuthUI();
+  updateCartUI();
+  renderAccountView();
+  showToast(toastMsg);
+}
+
+function submitOrganik(e) {
+  e.preventDefault();
+  const u = {
+    role: 'organik',
+    name: document.getElementById('orgName').value.trim(),
+    memberId: document.getElementById('orgNip').value.trim(),
+    satker: document.getElementById('orgSatker').value,
+    phone: document.getElementById('orgPhone').value.trim(),
+    defaultArea: document.getElementById('orgArea').value,
+    address: document.getElementById('orgAddress').value.trim()
+  };
+  saveUserSession(u, `Berhasil masuk sebagai Pegawai BI (Organik)`);
+}
+
+function submitNonOrganik(e) {
+  e.preventDefault();
+  const comp = document.getElementById('nonCompany').value;
+  const u = {
+    role: 'non_organik',
+    name: document.getElementById('nonName').value.trim(),
+    company: comp,
+    memberId: document.getElementById('nonId').value.trim(),
+    phone: document.getElementById('nonPhone').value.trim(),
+    defaultArea: document.getElementById('nonArea').value,
+    address: document.getElementById('nonAddress').value.trim()
+  };
+  saveUserSession(u, `Berhasil masuk sebagai Pegawai BI (Non-Organik) • ${comp}`);
+}
+
+function submitPPBI(e) {
+  e.preventDefault();
+  const u = {
+    role: 'ppbi',
+    name: document.getElementById('ppbiName').value.trim(),
+    memberId: document.getElementById('ppbiId').value.trim(),
+    phone: document.getElementById('ppbiPhone').value.trim(),
+    defaultArea: document.getElementById('ppbiArea').value,
+    address: document.getElementById('ppbiAddress').value.trim()
+  };
+  saveUserSession(u, `Berhasil masuk sebagai Pensiunan Pegawai BI (PPBI)`);
+}
+
+function logoutUser() {
+  user = null;
+  safeRemove('kopebi_v2_user');
+  updateAuthUI();
+  updateCartUI();
+  renderAccountView();
+  showToast('Anda telah keluar dari akun anggota.');
+}
+
+function updateAuthUI() {
+  const hBtn = document.getElementById('headerAccountBtn');
+  const hLbl = document.getElementById('headerAccountLabel');
+  const heroText = document.getElementById('heroAuthBtnText');
+  const bannerText = document.getElementById('memberBannerText');
+  const bannerBtn = document.getElementById('memberBannerBtn');
+
+  if (user) {
+    hBtn.classList.add('logged-in');
+    hLbl.textContent = user.name.split(' ')[0];
+    heroText.textContent = 'Ganti Status Anggota';
+    bannerText.innerHTML = `${getUserRoleBadgeHtml(user)} <span>Selamat datang, <strong>${escapeHtml(user.name)}</strong>. Harga seragam untuk seluruh anggota.</span>`;
+    bannerBtn.textContent = 'Akun Saya';
+    bannerBtn.onclick = () => switchView('account');
+  } else {
+    hBtn.classList.remove('logged-in');
+    hLbl.textContent = 'Login / Daftar';
+    heroText.textContent = 'Login Anggota';
+    bannerText.innerHTML = `<span class="trust-badge">Dari Anggota, Untuk Anggota</span> <span>Silakan login sebagai Pegawai BI (Organik / Non-Organik) atau Pensiunan Pegawai BI (PPBI).</span>`;
+    bannerBtn.textContent = 'Login Anggota';
+    bannerBtn.onclick = () => openAuthModal();
+  }
+}
+
+// ==================== CART & CHECKOUT ====================
+function saveCart() {
+  safeSet('kopebi_v2_cart', cart);
+}
+
+function addToCart(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  const ex = cart.find(x => x.id === id);
+  if (ex) ex.qty += 1;
+  else cart.push({ id: p.id, qty: 1 });
+  saveCart();
+  renderProducts();
+  updateCartUI();
+  showToast('Item ditambahkan ke keranjang');
+}
+
+function changeQty(id, delta) {
+  const idx = cart.findIndex(x => x.id === id);
+  if (idx === -1) return;
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  saveCart();
+  renderProducts();
+  updateCartUI();
+}
+
+function removeItem(id) {
+  cart = cart.filter(x => x.id !== id);
+  saveCart();
+  renderProducts();
+  updateCartUI();
+}
+
+function keepOnlySembako() {
+  const before = cart.length;
+  cart = cart.filter(ci => {
+    const p = PRODUCTS.find(x => x.id === ci.id);
+    return p && p.category === 'Sembako';
+  });
+  saveCart();
+  renderProducts();
+  updateCartUI();
+  if (cart.length > 0 && cart.length < before) {
+    document.getElementById('radioKredit').checked = true;
+    onPayMethodChange();
+    showToast('Non-Sembako dihapus — Kredit Potong Gaji aktif!');
+  }
+}
+
+function getCartMetrics() {
+  let subtotal = 0;
+  let count = 0;
+  const sembakoItems = [];
+  const nonSembakoItems = [];
+
+  cart.forEach(ci => {
+    const p = PRODUCTS.find(x => x.id === ci.id);
+    if (!p) return;
+    subtotal += p.price * ci.qty;
+    count += ci.qty;
+    if (p.category === 'Sembako') sembakoItems.push(p);
+    else nonSembakoItems.push(p);
+  });
+
+  const area = document.getElementById('deliveryArea') ? document.getElementById('deliveryArea').value : 'Kantor KPwBI Jember (Jl. Gajah Mada)';
+  let shipping = 0;
+  if (subtotal > 0) {
+    if (area.includes('KPwBI')) shipping = 0;
+    else if (area.includes('Patrang')) shipping = subtotal >= 150000 ? 0 : 12000;
+    else shipping = subtotal >= 150000 ? 0 : 10000;
+  }
+
+  return { subtotal, shipping, total: subtotal + shipping, count, sembakoItems, nonSembakoItems, area };
+}
+
+function openCartDrawer() {
+  if (user) {
+    if (user.defaultArea) document.getElementById('deliveryArea').value = user.defaultArea;
+    if (!document.getElementById('deliveryAddress').value && user.address) {
+      document.getElementById('deliveryAddress').value = user.address;
+    }
+  }
+  updateCartUI();
+  document.getElementById('cartOverlay').classList.add('open');
+  document.getElementById('cartDrawer').classList.add('open');
+}
+function closeCartDrawer() {
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartDrawer').classList.remove('open');
+}
+
+function updateCartUI() {
+  const m = getCartMetrics();
+  document.getElementById('headerCartBadge').textContent = m.count;
+  document.getElementById('mobileCartBadge').textContent = m.count;
+  document.getElementById('cartSubtitle').textContent = `${m.count} item dipilih`;
+
+  const wrap = document.getElementById('cartItemsWrap');
+  const checkoutSec = document.getElementById('checkoutSection');
+  const foot = document.getElementById('cartFooter');
+
+  if (cart.length === 0) {
+    wrap.innerHTML = `
+      <div class="empty-state" style="margin-top:0;">
+        <h3>Keranjang masih kosong</h3>
+        <p>Pilih produk sembako, sewa kendaraan, paket wisata, atau pengadaan lainnya.</p>
+        <button class="btn btn-primary" onclick="closeCartDrawer(); scrollToCatalog();">Jelajahi Katalog</button>
+      </div>`;
+    checkoutSec.classList.add('hidden');
+    foot.classList.add('hidden');
+    return;
+  }
+
+  checkoutSec.classList.remove('hidden');
+  foot.classList.remove('hidden');
+
+  wrap.innerHTML = cart.map(ci => {
+    const p = PRODUCTS.find(x => x.id === ci.id);
+    if (!p) return '';
+    const isSembako = p.category === 'Sembako';
+    return `
+      <div class="cart-item">
+        <div class="cart-item-icon ${p.bg}">${getProductSvg(p.icon).replace(/width="\d+" height="\d+"/, 'width="32" height="32"')}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-meta">
+            <span class="mini-cat ${isSembako ? 'mini-smb' : 'mini-non'}">${isSembako ? 'Sembako' : escapeHtml(p.category)}</span>
+          </div>
+          <div class="cart-item-name">${escapeHtml(p.name)}</div>
+          <div class="cart-item-price">${formatRp(p.price * ci.qty)}</div>
+          <div class="stepper" style="width:108px; margin-top:6px;">
+            <button onclick="changeQty('${p.id}', -1)" aria-label="Kurangi">−</button>
+            <span>${ci.qty}</span>
+            <button onclick="changeQty('${p.id}', 1)" aria-label="Tambah">+</button>
+          </div>
+        </div>
+        <button class="icon-close" onclick="removeItem('${p.id}')" aria-label="Hapus item" style="width:30px; height:30px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.4"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
+        </button>
+      </div>`;
+  }).join('');
+
+  document.getElementById('sumSubtotal').textContent = formatRp(m.subtotal);
+  document.getElementById('sumShipping').textContent = m.shipping === 0 ? 'Gratis' : formatRp(m.shipping);
+  document.getElementById('sumTotal').textContent = formatRp(m.total);
+
+  // Strict Kredit / Potong Gaji validation
+  const optKredit = document.getElementById('optKREDIT');
+  const radioKredit = document.getElementById('radioKredit');
+  const kreditDesc = document.getElementById('kreditDesc');
+  const warnBox = document.getElementById('kreditWarningBox');
+
+  if (!user) {
+    radioKredit.disabled = true;
+    optKredit.classList.add('disabled');
+    if (radioKredit.checked) document.querySelector('input[name="payMethod"][value="QRIS"]').checked = true;
+    kreditDesc.textContent = 'Silakan login sebagai Pegawai BI (Organik / Non-Organik) terlebih dahulu.';
+    warnBox.classList.add('hidden');
+  } else if (user.role === 'ppbi') {
+    radioKredit.disabled = true;
+    optKredit.classList.add('disabled');
+    if (radioKredit.checked) document.querySelector('input[name="payMethod"][value="QRIS"]').checked = true;
+    kreditDesc.textContent = 'Skema Potong Gaji Bulan Depan hanya berlaku untuk Pegawai BI aktif (Organik & Non-Organik). Anggota PPBI dapat menggunakan QRIS atau Cash / Transfer Bank.';
+    warnBox.classList.add('hidden');
+  } else if (m.nonSembakoItems.length > 0) {
+    radioKredit.disabled = true;
+    optKredit.classList.add('disabled');
+    if (radioKredit.checked) document.querySelector('input[name="payMethod"][value="QRIS"]').checked = true;
+    kreditDesc.textContent = 'Kredit / Potong Gaji hanya berlaku untuk keranjang 100% Sembako.';
+    const names = m.nonSembakoItems.map(x => x.name).join(', ');
+    warnBox.innerHTML = `<div><strong>Terdapat item Non-Sembako:</strong> ${escapeHtml(names)}. Item tersebut tidak dapat dikredit.</div>` +
+      (m.sembakoItems.length > 0 ? `<button type="button" class="btn btn-emerald" style="margin-top:8px; padding:6px 12px; font-size:11.5px;" onclick="keepOnlySembako()">Sisakan Sembako Saja</button>` : '');
+    warnBox.classList.remove('hidden');
+  } else {
+    radioKredit.disabled = false;
+    optKredit.classList.remove('disabled');
+    kreditDesc.innerHTML = `<span style="color:var(--emerald-dark); font-weight:700;">Tagihan akan dipotong otomatis pada gaji bulan berikutnya (bunga 0%).</span>`;
+    warnBox.classList.add('hidden');
+  }
+
+  document.getElementById('checkoutBtn').textContent = user ? 'Buat Pesanan & Bayar' : 'Login Anggota untuk Checkout';
+  onPayMethodChange();
+}
+
+function onPayMethodChange() {
+  const checked = document.querySelector('input[name="payMethod"]:checked');
+  const val = checked ? checked.value : 'QRIS';
+  document.getElementById('optQRIS').classList.toggle('selected', val === 'QRIS');
+  document.getElementById('optCASH').classList.toggle('selected', val === 'CASH');
+  document.getElementById('optKREDIT').classList.toggle('selected-kredit', val === 'KREDIT');
+}
+
+function handleCheckoutSubmit() {
+  if (!user) {
+    closeCartDrawer();
+    openAuthModal();
+    showToast('Silakan login sebagai anggota KOPEBI terlebih dahulu');
+    return;
+  }
+  const address = document.getElementById('deliveryAddress').value.trim();
+  if (!address) {
+    showToast('Mohon isi alamat lengkap / ruangan pengiriman');
+    document.getElementById('deliveryAddress').focus();
+    return;
+  }
+  const method = document.querySelector('input[name="payMethod"]:checked').value;
+  const m = getCartMetrics();
+  const orderId = 'KPB-' + Date.now().toString().slice(-6);
+  const itemsSnapshot = cart.map(ci => {
+    const p = PRODUCTS.find(x => x.id === ci.id);
+    return { id: p.id, name: p.name, category: p.category, price: p.price, qty: ci.qty };
+  });
+
+  const newOrder = {
+    id: orderId,
+    createdAt: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) + ' WIB',
+    user: { ...user },
+    area: m.area,
+    address: address,
+    note: document.getElementById('orderNote').value.trim(),
+    items: itemsSnapshot,
+    subtotal: m.subtotal,
+    shipping: m.shipping,
+    total: m.total,
+    paymentMethod: method,
+    status: method === 'KREDIT' ? 'Masuk Tagihan Potong Gaji Bulan Depan' : 'Menunggu Pembayaran'
+  };
+
+  if (method === 'QRIS') {
+    pendingQrisOrder = newOrder;
+    closeCartDrawer();
+    openQrisModal(newOrder);
+    return;
+  }
+
+  orders.unshift(newOrder);
+  safeSet('kopebi_v2_orders', orders);
+  cart = [];
+  saveCart();
+  closeCartDrawer();
+  renderProducts();
+  updateCartUI();
+  renderOrders();
+  openInvoiceModal(newOrder);
+}
+
+// ==================== QRIS MODAL ====================
+function renderDeterministicQR() {
+  const cells = [];
+  const size = 21;
+  const cell = 100 / size;
+  const isFinder = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      if (isFinder(r, c)) continue;
+      if (r >= 8 && r <= 12 && c >= 8 && c <= 12) continue;
+      if (((r * 17 + c * 31 + r * c) % 5) < 2) {
+        cells.push(`<rect x="${(c * cell).toFixed(2)}" y="${(r * cell).toFixed(2)}" width="${(cell + 0.1).toFixed(2)}" height="${(cell + 0.1).toFixed(2)}" fill="#0f172a"/>`);
+      }
+    }
+  }
+  const finder = (x, y) => `<rect x="${x}" y="${y}" width="${cell * 7}" height="${cell * 7}" rx="2" fill="none" stroke="#0f2d5e" stroke-width="3.6"/><rect x="${x + cell * 2}" y="${y + cell * 2}" width="${cell * 3}" height="${cell * 3}" rx="1" fill="#0f2d5e"/>`;
+  return `<svg viewBox="0 0 100 100" width="196" height="196" xmlns="http://www.w3.org/2000/svg">
+    <rect width="100" height="100" fill="#fff"/>
+    ${finder(1, 1)}${finder(100 - cell * 7 - 1, 1)}${finder(1, 100 - cell * 7 - 1)}
+    ${cells.join('')}
+    <rect x="38" y="38" width="24" height="24" rx="4" fill="#0f2d5e"/>
+    <text x="50" y="53" font-size="7" font-weight="900" fill="#fde047" text-anchor="middle" font-family="Arial,sans-serif">KPB</text>
+  </svg>`;
+}
+
+function openQrisModal(order) {
+  document.getElementById('qrisOrderIdLabel').textContent = order.id;
+  document.getElementById('qrisAmountLabel').textContent = formatRp(order.total);
+  document.getElementById('qrisModal').classList.remove('hidden');
+
+  clearInterval(qrisInterval);
+  let remaining = 15 * 60;
+  const tick = () => {
+    const mm = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const ss = String(remaining % 60).padStart(2, '0');
+    document.getElementById('qrisTimer').textContent = `${mm}:${ss}`;
+    if (remaining <= 0) clearInterval(qrisInterval);
+    remaining--;
+  };
+  tick();
+  qrisInterval = setInterval(tick, 1000);
+}
+
+function closeQrisModal() {
+  clearInterval(qrisInterval);
+  document.getElementById('qrisModal').classList.add('hidden');
+}
+
+function confirmQrisPaid(state) {
+  if (!pendingQrisOrder) return;
+  pendingQrisOrder.status = state === 'paid' ? 'Lunas via QRIS' : 'Menunggu Pembayaran QRIS';
+  const saved = pendingQrisOrder;
+  pendingQrisOrder = null;
+
+  orders.unshift(saved);
+  safeSet('kopebi_v2_orders', orders);
+  cart = [];
+  saveCart();
+
+  closeQrisModal();
+  renderProducts();
+  updateCartUI();
+  renderOrders();
+  openInvoiceModal(saved);
+}
+
+// ==================== INVOICE MODAL ====================
+function openInvoiceModal(order) {
+  const statusClass = order.status.includes('Lunas') ? 'st-lunas' : (order.status.includes('Potong Gaji') ? 'st-kredit' : 'st-pending');
+  const payLabel = order.paymentMethod === 'QRIS' ? 'QRIS (Bayar Instan)' : (order.paymentMethod === 'KREDIT' ? 'Kredit / Potong Gaji Bulan Depan' : 'Cash / Transfer Bank');
+
+  document.getElementById('invoicePrintArea').innerHTML = `
+    <div class="invoice-head">
+      <div>${renderKoperasiLogo(58)}</div>
+      <h4>KOPEBI Jember</h4>
+      <p>Dari Anggota, Untuk Anggota</p>
+      <div style="margin-top:8px;"><span class="status-badge ${statusClass}">${escapeHtml(order.status)}</span></div>
+    </div>
+    <div class="inv-row"><span>ID Pesanan</span><span>${escapeHtml(order.id)}</span></div>
+    <div class="inv-row"><span>Waktu</span><span>${escapeHtml(order.createdAt)}</span></div>
+    <div class="inv-row"><span>Nama Anggota</span><span>${escapeHtml(order.user.name)}</span></div>
+    <div class="inv-row"><span>Status Anggota</span><span>${escapeHtml(getUserRolePlain(order.user))}</span></div>
+    <div class="inv-row"><span>No. WhatsApp</span><span>${escapeHtml(order.user.phone || '-')}</span></div>
+    <div class="inv-row"><span>Pengiriman</span><span>${escapeHtml(order.area)}<br>${escapeHtml(order.address)}</span></div>
+    ${order.note ? `<div class="inv-row"><span>Catatan</span><span>${escapeHtml(order.note)}</span></div>` : ''}
+    <div class="inv-row"><span>Pembayaran</span><span>${escapeHtml(payLabel)}</span></div>
+
+    <div class="inv-items">
+      ${order.items.map(it => `
+        <div class="inv-item">
+          <span>${it.qty}x ${escapeHtml(it.name)}</span>
+          <strong>${formatRp(it.price * it.qty)}</strong>
+        </div>`).join('')}
+      <div class="inv-item" style="margin-top:6px; color:var(--muted);">
+        <span>Ongkir (${escapeHtml(order.area)})</span>
+        <span>${order.shipping === 0 ? 'Gratis' : formatRp(order.shipping)}</span>
+      </div>
+    </div>
+    <div class="inv-total">
+      <span>TOTAL</span>
+      <span>${formatRp(order.total)}</span>
+    </div>
+    <p style="font-size:11px; color:var(--muted); text-align:center; margin-top:12px;">
+      Terima kasih telah berbelanja di Koperasi Pegawai Bank Indonesia Jember.
+    </p>`;
+
+  const lines = order.items.map(it => `- ${it.qty}x ${it.name} (${formatRp(it.price * it.qty)})`).join('\n');
+  const waMsg = `Halo Admin KOPEBI Jember,\n\nKonfirmasi pesanan baru:\n*ID Pesanan:* ${order.id}\n*Nama:* ${order.user.name}\n*Keanggotaan:* ${getUserRolePlain(order.user)}\n*No. WA:* ${order.user.phone || '-'}\n*Pengiriman:* ${order.area} — ${order.address}\n${order.note ? `*Catatan:* ${order.note}\n` : ''}*Metode Bayar:* ${payLabel}\n*Status:* ${order.status}\n\n*Rincian:*\n${lines}\nOngkir: ${order.shipping === 0 ? 'Gratis' : formatRp(order.shipping)}\n*TOTAL: ${formatRp(order.total)}*\n\nTerima kasih!`;
+  document.getElementById('invoiceWaBtn').href = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(waMsg)}`;
+
+  document.getElementById('invoiceModal').classList.remove('hidden');
+}
+
+function closeInvoiceModal() {
+  document.getElementById('invoiceModal').classList.add('hidden');
+}
+
+function openInvoiceById(id) {
+  const found = orders.find(o => o.id === id);
+  if (found) openInvoiceModal(found);
+}
+
+// ==================== ORDERS VIEW ====================
+function renderOrders() {
+  const wrap = document.getElementById('ordersList');
+  if (orders.length === 0) {
+    wrap.innerHTML = `
+      <div class="empty-state">
+        <h3>Belum ada pesanan</h3>
+        <p>Semua transaksi yang Anda buat akan tersimpan rapi di halaman ini.</p>
+        <button class="btn btn-primary" onclick="switchView('home')">Mulai Belanja</button>
+      </div>`;
+    return;
+  }
+
+  wrap.innerHTML = orders.map(o => {
+    const stClass = o.status.includes('Lunas') ? 'st-lunas' : (o.status.includes('Potong Gaji') ? 'st-kredit' : 'st-pending');
+    const itemCount = o.items.reduce((s, i) => s + i.qty, 0);
+    return `
+      <div class="order-card">
+        <div class="order-top">
+          <div>
+            <div class="order-id">${escapeHtml(o.id)}</div>
+            <div class="order-date">${escapeHtml(o.createdAt)}</div>
+          </div>
+          <span class="status-badge ${stClass}">${escapeHtml(o.status)}</span>
+        </div>
+        <div class="order-mid">
+          <div>${getUserRoleBadgeHtml(o.user)}</div>
+          <div>${itemCount} item &bull; <strong>${escapeHtml(o.paymentMethod === 'KREDIT' ? 'Kredit / Potong Gaji' : (o.paymentMethod === 'QRIS' ? 'QRIS' : 'Cash / Transfer'))}</strong></div>
+          <div style="color:var(--muted);">${escapeHtml(o.area)}</div>
+        </div>
+        <div class="order-bot">
+          <div>
+            <small style="font-size:11px; color:var(--muted); display:block;">Total</small>
+            <strong style="font-size:15px; color:var(--navy);">${formatRp(o.total)}</strong>
+          </div>
+          <button class="btn btn-outline" style="padding:8px 14px; font-size:12px;" onclick="openInvoiceById('${o.id}')">Lihat Struk / Invoice</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ==================== ACCOUNT VIEW ====================
+function renderAccountView() {
+  const wrap = document.getElementById('accountContainer');
+  if (!user) {
+    wrap.innerHTML = `
+      <div class="profile-card" style="text-align:center;">
+        <div style="margin-bottom:10px;">${renderKoperasiLogo(68)}</div>
+        <h3 style="font-size:17px; font-weight:900; color:var(--navy);">Belum Login Anggota</h3>
+        <p style="font-size:13px; color:var(--muted); max-width:440px; margin:6px auto 18px;">
+          KOPEBI Jember beroperasi dengan prinsip <strong>Dari Anggota, Untuk Anggota</strong>. Login sesuai kategori Anda: <strong>Pegawai BI (Organik)</strong>, <strong>Pegawai BI (Non-Organik)</strong>, atau <strong>Pensiunan Pegawai BI (PPBI)</strong>.
+        </p>
+        <button class="btn btn-primary" onclick="openAuthModal()">Login / Registrasi KOPEBI</button>
+      </div>`;
+    return;
+  }
+
+  const kreditAllowed = isCreditEligibleUser(user);
+  const initials = user.name.split(' ').map(s => s[0]).slice(0, 2).join('').toUpperCase();
+
+  wrap.innerHTML = `
+    <div class="profile-card">
+      <div class="profile-head">
+        <div class="avatar">${escapeHtml(initials)}</div>
+        <div style="min-width:0;">
+          <h3 style="font-size:17px; font-weight:900; color:var(--navy);">${escapeHtml(user.name)}</h3>
+          <div style="margin-top:4px;">${getUserRoleBadgeHtml(user)}</div>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <small>${user.role === 'ppbi' ? 'No. Anggota PPBI / NIP Pensiun' : (user.role === 'non_organik' ? 'ID Pegawai / No. Anggota' : 'NIP / Nomor Anggota')}</small>
+          <strong>${escapeHtml(user.memberId)}</strong>
+        </div>
+        ${user.role === 'non_organik' ? `
+          <div class="info-box"><small>Perusahaan / Sub-Kategori</small><strong>${escapeHtml(user.company)}</strong></div>` : ''}
+        ${user.role === 'organik' ? `
+          <div class="info-box"><small>Unit Kerja / Satker</small><strong>${escapeHtml(user.satker || '-')}</strong></div>` : ''}
+        <div class="info-box"><small>No. WhatsApp</small><strong>${escapeHtml(user.phone)}</strong></div>
+        <div class="info-box"><small>Alamat Default (Jember Kota)</small><strong>${escapeHtml(user.defaultArea)} — ${escapeHtml(user.address)}</strong></div>
+      </div>
+
+      <div class="info-grid" style="margin-bottom:18px;">
+        <div class="info-box" style="background:var(--emerald-soft); border-color:#a7f3d0;">
+          <small style="color:var(--emerald-dark);">QRIS &amp; Cash / Transfer</small>
+          <strong style="color:var(--emerald-dark);">Aktif</strong>
+        </div>
+        <div class="info-box" style="${kreditAllowed ? 'background:var(--emerald-soft); border-color:#a7f3d0;' : 'background:var(--amber-soft); border-color:#fcd34d;'}">
+          <small style="${kreditAllowed ? 'color:var(--emerald-dark);' : 'color:#92400e;'}">Kredit Potong Gaji (Sembako)</small>
+          <strong style="${kreditAllowed ? 'color:var(--emerald-dark);' : 'color:#92400e;'}">${kreditAllowed ? 'Aktif' : 'Khusus Pegawai Aktif'}</strong>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button class="btn btn-primary" onclick="openAuthModal()">Ganti Akun / Login Ulang</button>
+        <button class="btn btn-danger-soft" onclick="logoutUser()">Keluar</button>
+      </div>
+    </div>
+
+    <div class="profile-card" style="background:#f8fafc;">
+      <strong style="font-size:14px; color:var(--navy); display:block;">KOPEBI Jember — Koperasi Pegawai Bank Indonesia Jember</strong>
+      <p style="font-size:12.5px; color:var(--muted); margin-top:4px;">
+        <strong>"Dari Anggota, Untuk Anggota"</strong><br>
+        Jl. Gajah Mada No. 244, Kaliwates, Jember &bull; Jam Layanan 08.00–16.00 WIB
+      </p>
+    </div>`;
+}
+
+// ==================== TOAST ====================
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+// Start
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>

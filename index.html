@@ -420,6 +420,7 @@
   .bg-sewa { background: linear-gradient(135deg, #eff6ff 0%, #e0e7ff 100%); }
   .bg-wisata { background: linear-gradient(135deg, #ecfeff 0%, #d1fae5 100%); }
   .bg-pengadaan { background: linear-gradient(135deg, #f1f5f9 0%, #e0f2fe 100%); }
+  .bg-telisa { background: linear-gradient(135deg, #fefce8 0%, #dbeafe 100%); }
 
   .thumb-badges {
     position: absolute;
@@ -957,7 +958,7 @@
 <body>
 
 <div style="background:#fef3c7; color:#92400e; font-size:12px; font-weight:700; text-align:center; padding:6px 12px; border-bottom:1px solid #fcd34d;">
-  PROTOTIPE / DEMO &mdash; harga, rekening, QRIS &amp; nomor admin hanya data contoh. Pesanan belum diproses.
+  PROTOTIPE / DEMO &mdash; sebagian harga, QRIS &amp; nomor admin WhatsApp masih data contoh. Pesanan belum diproses.
 </div>
 
 <!-- ==================== HEADER ==================== -->
@@ -1004,7 +1005,7 @@
             <span>KOPEBI Jember &bull; Dari Anggota, Untuk Anggota</span>
           </div>
           <h1>Koperasi Pegawai Bank Indonesia Jember</h1>
-          <p>Belanja kebutuhan sembako, sewa kendaraan, paket wisata, hingga pengadaan kantor khusus anggota <strong>Pegawai BI Organik</strong>, <strong>Non-Organik</strong>, dan <strong>Pensiunan Pegawai BI (PPBI)</strong> dengan antar area Jember Kota.</p>
+          <p>Belanja kebutuhan sembako, sewa kendaraan, paket wisata, pengadaan kantor, hingga pulsa &amp; token listrik (TELISA) khusus anggota <strong>Pegawai BI Organik</strong>, <strong>Non-Organik</strong>, dan <strong>Pensiunan Pegawai BI (PPBI)</strong> dengan antar area Jember Kota.</p>
           <div class="hero-btns">
             <button class="btn btn-gold" onclick="scrollToCatalog()">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
@@ -1077,12 +1078,12 @@
     <!-- Catalog Header & Filter -->
     <div class="catalog-header" id="catalogAnchor">
       <div>
-        <h2 class="section-title">Katalog 4 Unit Usaha</h2>
+        <h2 class="section-title">Katalog 5 Unit Usaha</h2>
         <p class="section-sub">Harga seragam &amp; transparan untuk seluruh anggota</p>
       </div>
       <div class="search-wrap">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="searchInput" class="search-input" placeholder="Cari beras, xenia, ijen, snack box..." oninput="renderProducts()">
+        <input type="text" id="searchInput" class="search-input" placeholder="Cari beras, innova, ijen, snack box, token..." oninput="renderProducts()">
       </div>
     </div>
 
@@ -1128,7 +1129,7 @@
       </div>
     </div>
     <div style="font-size:12px; color:var(--muted);">
-      Jl. Gajah Mada No. 244, Kaliwates, Jember &bull; Layanan 08.00–16.00 WIB
+      Jl. Gajah Mada No. 224, Kaliwates, Jember &bull; Layanan 08.00–16.00 WIB
     </div>
   </div>
 </footer>
@@ -1175,8 +1176,14 @@
     <div id="cartItemsWrap" style="display:flex; flex-direction:column; gap:10px;"></div>
 
     <div id="checkoutSection" class="hidden" style="display:flex; flex-direction:column; gap:14px; border-top:1px solid var(--border); padding-top:14px;">
+      <!-- TELISA target -->
+      <div id="telisaWrap" class="hidden">
+        <div class="form-label" style="font-size:13px; color:var(--navy); margin-bottom:8px;">Nomor Tujuan TELISA</div>
+        <input type="text" id="telisaTarget" class="form-control" placeholder="No. HP (pulsa) / ID pelanggan PLN (token) *">
+      </div>
+
       <!-- Delivery -->
-      <div>
+      <div id="deliveryBlock">
         <div class="form-label" style="font-size:13px; color:var(--navy); margin-bottom:8px;">Pengiriman Area Jember Kota</div>
         <div class="form-group">
           <select id="deliveryArea" class="form-control" onchange="updateCartUI()">
@@ -1192,6 +1199,13 @@
         <div class="form-group" style="margin-bottom:0;">
           <input type="text" id="orderNote" class="form-control" placeholder="Catatan / tgl sewa / jam antar (opsional)">
         </div>
+      </div>
+
+      <!-- Kuitansi -->
+      <div>
+        <div class="form-label" style="font-size:13px; color:var(--navy); margin-bottom:8px;">Keterangan Kuitansi</div>
+        <input type="text" id="orderEvent" class="form-control" placeholder="Nama acara / keperluan kuitansi (wajib utk pengadaan)">
+        <div style="font-size:11.5px; color:var(--muted); margin-top:4px;">Kuitansi KOPEBI (PDF) otomatis dibuat setelah pesanan dikirim.</div>
       </div>
 
       <!-- Payment Method -->
@@ -1210,7 +1224,7 @@
             <input type="radio" name="payMethod" value="CASH" onchange="onPayMethodChange()">
             <div style="flex:1;">
               <div class="pay-title"><span>Cash / Transfer Bank</span></div>
-              <div class="pay-desc">Bayar tunai di kasir koperasi atau transfer Mandiri / BNI / BRI a.n. KOPEBI Jember — <strong>123-00-0987654-3</strong> (Simulasi).</div>
+              <div class="pay-desc">Bayar tunai di kasir koperasi atau transfer Mandiri a.n. KOPEBI JEMBER — <strong>143-00-0912612-7</strong>.</div>
             </div>
           </label>
 
@@ -1440,6 +1454,7 @@
     <div class="modal-body">
       <div class="invoice-paper" id="invoicePrintArea"></div>
       <div class="form-actions no-print">
+        <button type="button" id="invoiceKwtBtn" class="btn btn-gold btn-full">Unduh Kuitansi KOPEBI (PDF)</button>
         <a id="invoiceWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-emerald btn-full">Kirim ke WhatsApp Admin</a>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button class="btn btn-outline" onclick="window.print()">Cetak / Simpan PDF</button>
@@ -1453,6 +1468,7 @@
 <!-- ==================== TOAST ==================== -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="vendor/jspdf.umd.min.js"></script>
 <script>
 // ==================== SAFE STORAGE HELPERS ====================
 function safeGet(key, fallback) {
@@ -1593,6 +1609,9 @@ function getProductSvg(iconType) {
     snack: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><rect x="10" y="26" width="44" height="26" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/><path d="M10 26l8-10h28l8 10H10Z" fill="#f59e0b" stroke="#b45309" stroke-width="2"/><circle cx="26" cy="39" r="5" fill="#78350f"/><circle cx="39" cy="39" r="5" fill="#ec4899"/></svg>`,
     meal: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><rect x="10" y="18" width="44" height="34" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/><circle cx="24" cy="35" r="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><rect x="36" y="26" width="12" height="8" rx="2" fill="#f97316"/><rect x="36" y="38" width="12" height="7" rx="2" fill="#10b981"/></svg>`,
     bag: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><path d="M16 22h32l4 32H12l4-32Z" fill="#1d4ed8" stroke="#0f2d5e" stroke-width="2.4"/><path d="M24 22v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#0f2d5e" stroke-width="2.6"/><circle cx="32" cy="38" r="6" fill="#fde047"/></svg>`,
+    prasmanan: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><rect x="8" y="34" width="48" height="8" rx="3" fill="#d1d5db" stroke="#475569" stroke-width="2.2"/><path d="M12 34c0-10 9-16 20-16s20 6 20 16Z" fill="#fde68a" stroke="#b45309" stroke-width="2.4"/><circle cx="32" cy="14" r="3" fill="#b45309"/><path d="M14 48h36" stroke="#059669" stroke-width="3" stroke-linecap="round"/></svg>`,
+    pulsa: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><rect x="18" y="6" width="28" height="52" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/><rect x="22" y="12" width="20" height="30" rx="2" fill="#bfdbfe"/><text x="32" y="31" font-size="9" font-weight="900" fill="#1e3a8a" text-anchor="middle">PULSA</text><circle cx="32" cy="50" r="3" fill="#1d4ed8"/></svg>`,
+    token: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><rect x="12" y="10" width="40" height="44" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/><path d="M35 16 24 34h7l-3 14 12-20h-7l2-12Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
     water: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><rect x="10" y="22" width="44" height="30" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.4"/><path d="M10 34h44" stroke="#0284c7" stroke-width="2"/><path d="M32 28c4 5 5 8 5 10a5 5 0 0 1-10 0c0-2 1-5 5-10Z" fill="#0284c7"/></svg>`
   };
   return icons[iconType] || icons.bundle;
@@ -1609,10 +1628,8 @@ const PRODUCTS = [
   { id: 'smb-6', category: 'Sembako', name: 'Paket Sembako Bulanan Keluarga', spec: 'Beras 5kg, Minyak 2L, Gula 1kg, Mie 5 pcs, Teh', price: 149000, unit: '/paket', icon: 'bundle', bg: 'bg-sembako' },
 
   // Sewa Kendaraan — 5 items
-  { id: 'swk-1', category: 'Sewa Kendaraan', name: 'Daihatsu Xenia / Avanza AT', spec: 'Lepas kunci 24 jam, bersih & terawat', price: 350000, unit: '/hari', icon: 'car', bg: 'bg-sewa' },
   { id: 'swk-2', category: 'Sewa Kendaraan', name: 'Toyota Innova Reborn + Driver', spec: '12 jam dalam kota, nyaman & lega', price: 750000, unit: '/paket', icon: 'innova', bg: 'bg-sewa' },
   { id: 'swk-3', category: 'Sewa Kendaraan', name: 'Toyota Hiace Commuter 14 Seat', spec: 'Termasuk driver profesional untuk rombongan', price: 1350000, unit: '/hari', icon: 'hiace', bg: 'bg-sewa' },
-  { id: 'swk-4', category: 'Sewa Kendaraan', name: 'Motor Honda Vario 160', spec: 'Harian 24 jam, 2 helm & jas hujan', price: 95000, unit: '/hari', icon: 'moto', bg: 'bg-sewa' },
   { id: 'swk-5', category: 'Sewa Kendaraan', name: 'Antar-Jemput Bandara / Stasiun', spec: 'Layanan drop-off area Jember Kota', price: 120000, unit: '/trip', icon: 'airport', bg: 'bg-sewa' },
 
   // Paket Wisata — 4 items
@@ -1623,19 +1640,30 @@ const PRODUCTS = [
 
   // Pengadaan Lainnya — 5 items
   { id: 'pgd-1', category: 'Pengadaan Lainnya', name: 'Paket ATK & Kertas HVS A4 80gsm', spec: '2 rim HVS A4 + 1 box pulpen standar', price: 135000, unit: '/paket', icon: 'atk', bg: 'bg-pengadaan' },
-  { id: 'pgd-2', category: 'Pengadaan Lainnya', name: 'Snack Box Rapat Premium', spec: 'Isi 4 kue segar pilihan + air mineral', price: 18000, unit: '/box', icon: 'snack', bg: 'bg-pengadaan' },
-  { id: 'pgd-3', category: 'Pengadaan Lainnya', name: 'Nasi Kotak Menu Nusantara', spec: 'Nasi, lauk utama, sayur, sambal & buah', price: 35000, unit: '/box', icon: 'meal', bg: 'bg-pengadaan' },
+  { id: 'pgd-2', category: 'Pengadaan Lainnya', name: 'Snack Box Rapat Reguler', spec: 'Kue segar pilihan + air mineral', price: 25000, unit: '/box', icon: 'snack', bg: 'bg-pengadaan' },
+  { id: 'pgd-2b', category: 'Pengadaan Lainnya', name: 'Snack Box Rapat Premium', spec: 'Kue premium pilihan + air mineral', price: 32000, unit: '/box', icon: 'snack', bg: 'bg-pengadaan' },
+  { id: 'pgd-3', category: 'Pengadaan Lainnya', name: 'Nasi Kotak Reguler', spec: 'Nasi, lauk utama, sayur & sambal', price: 35000, unit: '/box', icon: 'meal', bg: 'bg-pengadaan' },
+  { id: 'pgd-3b', category: 'Pengadaan Lainnya', name: 'Nasi Kotak Premium', spec: 'Nasi, lauk lengkap, sayur, sambal & buah', price: 50000, unit: '/box', icon: 'meal', bg: 'bg-pengadaan' },
+  { id: 'pgd-3c', category: 'Pengadaan Lainnya', name: 'Prasmanan', spec: 'Menu prasmanan lengkap, harga per orang', price: 80000, unit: '/orang', icon: 'prasmanan', bg: 'bg-pengadaan' },
   { id: 'pgd-4', category: 'Pengadaan Lainnya', name: 'Goodie Bag & Merchandise Custom', spec: 'Per 10 pcs, sablon logo acara/satker', price: 250000, unit: '/10 pcs', icon: 'bag', bg: 'bg-pengadaan' },
-  { id: 'pgd-5', category: 'Pengadaan Lainnya', name: 'Air Mineral Kardus 220ml', spec: 'Isi 48 cup higienis siap rapat', price: 28000, unit: '/dus', icon: 'water', bg: 'bg-pengadaan' }
+  { id: 'pgd-5', category: 'Pengadaan Lainnya', name: 'Air Mineral Kardus 220ml', spec: 'Isi 48 cup higienis siap rapat', price: 28000, unit: '/dus', icon: 'water', bg: 'bg-pengadaan' },
+
+  // TELISA (Telepon, Listrik, Air) — nominal pulsa / token sesuai harga nominal
+  { id: 'tls-1', category: 'TELISA', name: 'Pulsa Telepon Rp 25.000', spec: 'Semua operator. Isi nomor HP di kolom Nomor Tujuan', price: 25000, unit: '/isi ulang', icon: 'pulsa', bg: 'bg-telisa' },
+  { id: 'tls-2', category: 'TELISA', name: 'Pulsa Telepon Rp 50.000', spec: 'Semua operator. Isi nomor HP di kolom Nomor Tujuan', price: 50000, unit: '/isi ulang', icon: 'pulsa', bg: 'bg-telisa' },
+  { id: 'tls-3', category: 'TELISA', name: 'Pulsa Telepon Rp 100.000', spec: 'Semua operator. Isi nomor HP di kolom Nomor Tujuan', price: 100000, unit: '/isi ulang', icon: 'pulsa', bg: 'bg-telisa' },
+  { id: 'tls-4', category: 'TELISA', name: 'Token Listrik Rp 50.000', spec: 'PLN prabayar. Isi ID pelanggan di kolom Nomor Tujuan', price: 50000, unit: '/token', icon: 'token', bg: 'bg-telisa' },
+  { id: 'tls-5', category: 'TELISA', name: 'Token Listrik Rp 100.000', spec: 'PLN prabayar. Isi ID pelanggan di kolom Nomor Tujuan', price: 100000, unit: '/token', icon: 'token', bg: 'bg-telisa' },
+  { id: 'tls-6', category: 'TELISA', name: 'Token Listrik Rp 200.000', spec: 'PLN prabayar. Isi ID pelanggan di kolom Nomor Tujuan', price: 200000, unit: '/token', icon: 'token', bg: 'bg-telisa' }
 ];
 
+const CATEGORY_ORDER = ['Sembako', 'Sewa Kendaraan', 'Paket Wisata', 'Pengadaan Lainnya', 'TELISA'];
 const FILTER_CATS = [
-  { key: 'Semua', label: 'Semua Unit (20)' },
-  { key: 'Sembako', label: 'Sembako (6)' },
-  { key: 'Sewa Kendaraan', label: 'Sewa Kendaraan (5)' },
-  { key: 'Paket Wisata', label: 'Paket Wisata (4)' },
-  { key: 'Pengadaan Lainnya', label: 'Pengadaan Lainnya (5)' }
+  { key: 'Semua', label: `Semua Unit (${PRODUCTS.length})` },
+  ...CATEGORY_ORDER.map(c => ({ key: c, label: `${c} (${PRODUCTS.filter(p => p.category === c).length})` }))
 ];
+
+const BANK_ACCOUNT = { bank: 'Mandiri', no: '143-00-0912612-7', name: 'KOPEBI JEMBER' };
 
 const ADMIN_WA = '6281234567890';
 
@@ -1974,25 +2002,32 @@ function getCartMetrics() {
   let count = 0;
   const sembakoItems = [];
   const nonSembakoItems = [];
+  let telisaCount = 0;
+  let pengadaanCount = 0;
 
   cart.forEach(ci => {
     const p = PRODUCTS.find(x => x.id === ci.id);
     if (!p) return;
     subtotal += p.price * ci.qty;
     count += ci.qty;
+    if (p.category === 'TELISA') telisaCount++;
+    if (p.category === 'Pengadaan Lainnya') pengadaanCount++;
     if (p.category === 'Sembako') sembakoItems.push(p);
     else nonSembakoItems.push(p);
   });
 
+  const hasTelisa = telisaCount > 0;
+  const hasPengadaan = pengadaanCount > 0;
+  const digitalOnly = cart.length > 0 && telisaCount === cart.length;
   const area = document.getElementById('deliveryArea') ? document.getElementById('deliveryArea').value : 'Kantor KPwBI Jember (Jl. Gajah Mada)';
   let shipping = 0;
-  if (subtotal > 0) {
+  if (subtotal > 0 && !digitalOnly) {
     if (area.includes('KPwBI')) shipping = 0;
     else if (area.includes('Patrang')) shipping = subtotal >= 150000 ? 0 : 12000;
     else shipping = subtotal >= 150000 ? 0 : 10000;
   }
 
-  return { subtotal, shipping, total: subtotal + shipping, count, sembakoItems, nonSembakoItems, area };
+  return { subtotal, shipping, total: subtotal + shipping, count, sembakoItems, nonSembakoItems, area, hasTelisa, hasPengadaan, digitalOnly };
 }
 
 function openCartDrawer() {
@@ -2025,7 +2060,7 @@ function updateCartUI() {
     wrap.innerHTML = `
       <div class="empty-state" style="margin-top:0;">
         <h3>Keranjang masih kosong</h3>
-        <p>Pilih produk sembako, sewa kendaraan, paket wisata, atau pengadaan lainnya.</p>
+        <p>Pilih produk sembako, sewa kendaraan, paket wisata, pengadaan, atau TELISA.</p>
         <button class="btn btn-primary" onclick="closeCartDrawer(); scrollToCatalog();">Jelajahi Katalog</button>
       </div>`;
     checkoutSec.classList.add('hidden');
@@ -2035,6 +2070,11 @@ function updateCartUI() {
 
   checkoutSec.classList.remove('hidden');
   foot.classList.remove('hidden');
+  document.getElementById('telisaWrap').classList.toggle('hidden', !m.hasTelisa);
+  document.getElementById('deliveryBlock').classList.toggle('hidden', m.digitalOnly);
+  document.getElementById('orderEvent').placeholder = m.hasPengadaan
+    ? 'Nama acara / keperluan kuitansi *'
+    : 'Nama acara / keperluan kuitansi (opsional)';
 
   wrap.innerHTML = cart.map(ci => {
     const p = PRODUCTS.find(x => x.id === ci.id);
@@ -2118,26 +2158,42 @@ function handleCheckoutSubmit() {
     showToast('Silakan login sebagai anggota KOPEBI terlebih dahulu');
     return;
   }
-  const address = document.getElementById('deliveryAddress').value.trim();
+  const m = getCartMetrics();
+  const address = m.digitalOnly ? '-' : document.getElementById('deliveryAddress').value.trim();
   if (!address) {
     showToast('Mohon isi alamat lengkap / ruangan pengiriman');
     document.getElementById('deliveryAddress').focus();
     return;
   }
+  const telisaTarget = document.getElementById('telisaTarget').value.trim();
+  if (m.hasTelisa && !telisaTarget) {
+    showToast('Mohon isi nomor tujuan (No. HP / ID pelanggan PLN)');
+    document.getElementById('telisaTarget').focus();
+    return;
+  }
+  const eventName = document.getElementById('orderEvent').value.trim();
+  if (m.hasPengadaan && !eventName) {
+    showToast('Mohon isi nama acara untuk keterangan kuitansi');
+    document.getElementById('orderEvent').focus();
+    return;
+  }
   const method = document.querySelector('input[name="payMethod"]:checked').value;
-  const m = getCartMetrics();
   const orderId = 'KPB-' + Date.now().toString().slice(-6);
   const itemsSnapshot = cart.map(ci => {
     const p = PRODUCTS.find(x => x.id === ci.id);
-    return { id: p.id, name: p.name, category: p.category, price: p.price, qty: ci.qty };
+    return { id: p.id, name: p.name, category: p.category, price: p.price, unit: p.unit, qty: ci.qty };
   });
 
   const newOrder = {
     id: orderId,
     createdAt: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) + ' WIB',
+    createdISO: new Date().toISOString(),
     user: { ...user },
-    area: m.area,
+    digital: m.digitalOnly,
+    area: m.digitalOnly ? 'Layanan digital (tanpa pengiriman)' : m.area,
     address: address,
+    event: eventName,
+    telisaTarget: m.hasTelisa ? telisaTarget : '',
     note: document.getElementById('orderNote').value.trim(),
     items: itemsSnapshot,
     subtotal: m.subtotal,
@@ -2154,15 +2210,25 @@ function handleCheckoutSubmit() {
     return;
   }
 
-  orders.unshift(newOrder);
-  safeSet('kopebi_v2_orders', orders);
+  saveOrder(newOrder);
   cart = [];
   saveCart();
+  document.getElementById('orderEvent').value = '';
+  document.getElementById('telisaTarget').value = '';
   closeCartDrawer();
   renderProducts();
   updateCartUI();
   renderOrders();
   openInvoiceModal(newOrder);
+  downloadKuitansi(newOrder);
+}
+
+function saveOrder(order) {
+  const seq = (safeGet('kopebi_v2_rcpseq', 0) || 0) + 1;
+  safeSet('kopebi_v2_rcpseq', seq);
+  order.receiptNo = `${seq}/${order.id.replace('KPB-', '')}/KWT/KOPEBI-Jr`;
+  orders.unshift(order);
+  safeSet('kopebi_v2_orders', orders);
 }
 
 // ==================== QRIS MODAL ====================
@@ -2219,16 +2285,18 @@ function confirmQrisPaid(state) {
   const saved = pendingQrisOrder;
   pendingQrisOrder = null;
 
-  orders.unshift(saved);
-  safeSet('kopebi_v2_orders', orders);
+  saveOrder(saved);
   cart = [];
   saveCart();
+  document.getElementById('orderEvent').value = '';
+  document.getElementById('telisaTarget').value = '';
 
   closeQrisModal();
   renderProducts();
   updateCartUI();
   renderOrders();
   openInvoiceModal(saved);
+  downloadKuitansi(saved);
 }
 
 // ==================== INVOICE MODAL ====================
@@ -2248,7 +2316,9 @@ function openInvoiceModal(order) {
     <div class="inv-row"><span>Nama Anggota</span><span>${escapeHtml(order.user.name)}</span></div>
     <div class="inv-row"><span>Status Anggota</span><span>${escapeHtml(getUserRolePlain(order.user))}</span></div>
     <div class="inv-row"><span>No. WhatsApp</span><span>${escapeHtml(order.user.phone || '-')}</span></div>
-    <div class="inv-row"><span>Pengiriman</span><span>${escapeHtml(order.area)}<br>${escapeHtml(order.address)}</span></div>
+    <div class="inv-row"><span>Pengiriman</span><span>${order.digital ? escapeHtml(order.area) : `${escapeHtml(order.area)}<br>${escapeHtml(order.address)}`}</span></div>
+    ${order.event ? `<div class="inv-row"><span>Acara</span><span>${escapeHtml(order.event)}</span></div>` : ''}
+    ${order.telisaTarget ? `<div class="inv-row"><span>Nomor Tujuan</span><span>${escapeHtml(order.telisaTarget)}</span></div>` : ''}
     ${order.note ? `<div class="inv-row"><span>Catatan</span><span>${escapeHtml(order.note)}</span></div>` : ''}
     <div class="inv-row"><span>Pembayaran</span><span>${escapeHtml(payLabel)}</span></div>
 
@@ -2258,10 +2328,10 @@ function openInvoiceModal(order) {
           <span>${it.qty}x ${escapeHtml(it.name)}</span>
           <strong>${formatRp(it.price * it.qty)}</strong>
         </div>`).join('')}
-      <div class="inv-item" style="margin-top:6px; color:var(--muted);">
+      ${order.digital ? '' : `<div class="inv-item" style="margin-top:6px; color:var(--muted);">
         <span>Ongkir (${escapeHtml(order.area)})</span>
         <span>${order.shipping === 0 ? 'Gratis' : formatRp(order.shipping)}</span>
-      </div>
+      </div>`}
     </div>
     <div class="inv-total">
       <span>TOTAL</span>
@@ -2272,8 +2342,9 @@ function openInvoiceModal(order) {
     </p>`;
 
   const lines = order.items.map(it => `- ${it.qty}x ${it.name} (${formatRp(it.price * it.qty)})`).join('\n');
-  const waMsg = `Halo Admin KOPEBI Jember,\n\nKonfirmasi pesanan baru:\n*ID Pesanan:* ${order.id}\n*Nama:* ${order.user.name}\n*Keanggotaan:* ${getUserRolePlain(order.user)}\n*No. WA:* ${order.user.phone || '-'}\n*Pengiriman:* ${order.area} — ${order.address}\n${order.note ? `*Catatan:* ${order.note}\n` : ''}*Metode Bayar:* ${payLabel}\n*Status:* ${order.status}\n\n*Rincian:*\n${lines}\nOngkir: ${order.shipping === 0 ? 'Gratis' : formatRp(order.shipping)}\n*TOTAL: ${formatRp(order.total)}*\n\nTerima kasih!`;
+  const waMsg = `Halo Admin KOPEBI Jember,\n\nKonfirmasi pesanan baru:\n*ID Pesanan:* ${order.id}\n*Nama:* ${order.user.name}\n*Keanggotaan:* ${getUserRolePlain(order.user)}\n*No. WA:* ${order.user.phone || '-'}\n*Pengiriman:* ${order.digital ? order.area : order.area + ' — ' + order.address}\n${order.event ? `*Acara:* ${order.event}\n` : ''}${order.telisaTarget ? `*Nomor Tujuan:* ${order.telisaTarget}\n` : ''}*No. Kuitansi:* ${order.receiptNo}\n${order.note ? `*Catatan:* ${order.note}\n` : ''}*Metode Bayar:* ${payLabel}\n*Status:* ${order.status}\n\n*Rincian:*\n${lines}\nOngkir: ${order.shipping === 0 ? 'Gratis' : formatRp(order.shipping)}\n*TOTAL: ${formatRp(order.total)}*\n\nTerima kasih!`;
   document.getElementById('invoiceWaBtn').href = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(waMsg)}`;
+  document.getElementById('invoiceKwtBtn').onclick = () => downloadKuitansi(order);
 
   document.getElementById('invoiceModal').classList.remove('hidden');
 }
@@ -2322,7 +2393,10 @@ function renderOrders() {
             <small style="font-size:11px; color:var(--muted); display:block;">Total</small>
             <strong style="font-size:15px; color:var(--navy);">${formatRp(o.total)}</strong>
           </div>
-          <button class="btn btn-outline" style="padding:8px 14px; font-size:12px;" onclick="openInvoiceById('${o.id}')">Lihat Struk / Invoice</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-outline" style="padding:8px 14px; font-size:12px;" onclick="openInvoiceById('${o.id}')">Struk / Invoice</button>
+            <button class="btn btn-gold" style="padding:8px 14px; font-size:12px;" onclick="downloadKuitansiById('${o.id}')">Kuitansi PDF</button>
+          </div>
         </div>
       </div>`;
   }).join('');
@@ -2391,7 +2465,7 @@ function renderAccountView() {
       <strong style="font-size:14px; color:var(--navy); display:block;">KOPEBI Jember — Koperasi Pegawai Bank Indonesia Jember</strong>
       <p style="font-size:12.5px; color:var(--muted); margin-top:4px;">
         <strong>"Dari Anggota, Untuk Anggota"</strong><br>
-        Jl. Gajah Mada No. 244, Kaliwates, Jember &bull; Jam Layanan 08.00–16.00 WIB
+        Jl. Gajah Mada No. 224, Kaliwates, Jember &bull; Jam Layanan 08.00–16.00 WIB
       </p>
     </div>`;
 }
@@ -2403,6 +2477,187 @@ function showToast(msg) {
   el.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+// ==================== KUITANSI PDF ====================
+const KOP_HEADER = {
+  name: 'KOPERASI PEGAWAI BANK INDONESIA JEMBER',
+  legal: 'Badan Hukum : 5670 / BH / II / 1994',
+  addr: 'Jl. Gajah Mada No. 224, Kaliwates, Jember  |  Telp. (0331) 48547'
+};
+
+function terbilang(n) {
+  n = Math.floor(Math.abs(Number(n) || 0));
+  const s = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas'];
+  const f = x => {
+    if (x < 12) return s[x];
+    if (x < 20) return f(x - 10) + ' belas';
+    if (x < 100) return f(Math.floor(x / 10)) + ' puluh' + (x % 10 ? ' ' + f(x % 10) : '');
+    if (x < 200) return 'seratus' + (x > 100 ? ' ' + f(x - 100) : '');
+    if (x < 1000) return f(Math.floor(x / 100)) + ' ratus' + (x % 100 ? ' ' + f(x % 100) : '');
+    if (x < 2000) return 'seribu' + (x > 1000 ? ' ' + f(x - 1000) : '');
+    if (x < 1e6) return f(Math.floor(x / 1000)) + ' ribu' + (x % 1000 ? ' ' + f(x % 1000) : '');
+    if (x < 1e9) return f(Math.floor(x / 1e6)) + ' juta' + (x % 1e6 ? ' ' + f(x % 1e6) : '');
+    return f(Math.floor(x / 1e9)) + ' miliar' + (x % 1e9 ? ' ' + f(x % 1e9) : '');
+  };
+  const words = n === 0 ? 'nol' : f(n);
+  return words.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') + ' Rupiah';
+}
+
+function kwtMoney(n) {
+  return 'Rp. ' + Number(n).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function kwtPayer(u) {
+  if (u.role === 'organik') return `${u.name} - Pegawai BI (Organik), ${u.satker || '-'}`;
+  if (u.role === 'non_organik') return `${u.name} - Pegawai BI (Non-Organik), ${u.company}`;
+  return `${u.name} - Pensiunan Pegawai BI (PPBI)`;
+}
+
+function logoPngDataUrl() {
+  return new Promise(resolve => {
+    try {
+      const blob = new Blob([renderKoperasiLogo(200)], { type: 'image/svg+xml' });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = c.height = 300;
+        c.getContext('2d').drawImage(img, 0, 0, 300, 300);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL('image/png'));
+      };
+      img.onerror = () => resolve(null);
+      img.src = url;
+    } catch (e) { resolve(null); }
+  });
+}
+
+async function buildKuitansiPdf(order) {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a5' });
+  const logo = await logoPngDataUrl();
+  const W = 210, H = 148, M = 10;
+  const LX = M + 5, CX = M + 42, VX = M + 46, VR = W - M - 5, VW = VR - VX;
+  const dark = [15, 23, 42];
+
+  const frame = () => {
+    doc.setDrawColor(30, 41, 59); doc.setLineWidth(0.5); doc.rect(M, M, W - 2 * M, H - 2 * M);
+    if (logo) doc.addImage(logo, 'PNG', M + 4, M + 3, 22, 22);
+    doc.setTextColor(15, 45, 94); doc.setFont('helvetica', 'bold'); doc.setFontSize(12.5);
+    doc.text(KOP_HEADER.name, M + 31, M + 11);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(71, 85, 105);
+    doc.text(KOP_HEADER.legal, M + 31, M + 16.5);
+    doc.text(KOP_HEADER.addr, M + 31, M + 21);
+    doc.setDrawColor(15, 45, 94); doc.setLineWidth(0.8); doc.line(M + 3, M + 27, W - M - 3, M + 27);
+    doc.setLineWidth(0.2); doc.line(M + 3, M + 28.2, W - M - 3, M + 28.2);
+    doc.setFont('helvetica', 'italic'); doc.setFontSize(7); doc.setTextColor(100, 116, 139);
+    doc.text('Dokumen dibuat otomatis oleh sistem pemesanan KOPEBI Jember (prototipe).', W / 2, H - M - 2.5, { align: 'center' });
+  };
+  const resetText = () => { doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(...dark); };
+
+  frame();
+  let y = M + 36;
+  doc.setFont('helvetica', 'bolditalic'); doc.setFontSize(16); doc.setTextColor(56, 139, 196);
+  doc.text('Kwitansi', LX, y);
+  resetText();
+  doc.text(order.receiptNo || '-', M + 46, y);
+
+  y += 8;
+  const underline = (yy) => { doc.setDrawColor(...dark); doc.setLineWidth(0.25); doc.line(VX, yy + 1.4, VR, yy + 1.4); };
+  const newPageIfNeeded = (limit) => { if (y > limit) { doc.addPage(); frame(); y = M + 38; return true; } return false; };
+  const label = (text) => { resetText(); doc.text(text, LX, y); doc.text(':', CX, y); };
+
+  // Sudah terima dari
+  label('Sudah terima dari');
+  doc.text(doc.splitTextToSize(kwtPayer(order.user), VW)[0], VX, y); underline(y);
+  y += 7;
+
+  // Jumlah uang
+  label('Jumlah Uang');
+  const wordsLines = doc.splitTextToSize(terbilang(order.total), VW - 4);
+  const bandH = wordsLines.length * 5.5 + 2;
+  doc.setFillColor(203, 213, 225); doc.rect(VX, y - 4.5, VR - VX, bandH, 'F');
+  doc.setFont('helvetica', 'bold'); doc.setTextColor(...dark);
+  wordsLines.forEach((l, i) => doc.text(l, VX + 2, y + i * 5.5));
+  y += bandH + 2;
+
+  // Buat pembayaran
+  label('Buat Pembayaran');
+  let first = true;
+  const out = (text, bold) => {
+    if (!first && newPageIfNeeded(98)) { first = true; }
+    resetText();
+    doc.setFontSize(9);
+    doc.setFont('helvetica', bold ? 'bold' : 'normal');
+    doc.splitTextToSize(text, VW).forEach(l => {
+      if (!first) newPageIfNeeded(101);
+      doc.text(l, VX, y); underline(y); y += 5; first = false;
+    });
+  };
+  if (order.event) out(`Acara: ${order.event}`, true);
+  order.items.forEach(it => {
+    const unit = (it.unit || '/pc').replace('/', '');
+    out(`${it.name} - ${it.qty} ${unit} X ${kwtMoney(it.price)} = ${kwtMoney(it.price * it.qty)}`, false);
+  });
+  if (order.telisaTarget) out(`Nomor tujuan: ${order.telisaTarget}`, false);
+  if (order.shipping > 0) out(`Ongkos kirim (${order.area}) = ${kwtMoney(order.shipping)}`, false);
+  y += 2;
+
+  // Blok akhir
+  if (y + 31 > H - M - 5) { doc.addPage(); frame(); y = M + 38; }
+  const yb = y;
+  resetText(); doc.text('Dibayarkan ke Rekening :', LX, y); y += 6;
+  doc.setFont('helvetica', 'bold');
+  doc.text(`${BANK_ACCOUNT.bank} ${BANK_ACCOUNT.no} atas nama ${BANK_ACCOUNT.name}`, LX, y);
+  y += 5;
+  doc.setDrawColor(...dark); doc.setLineWidth(1.4); doc.line(LX, y, LX + 108, y);
+  y += 7;
+  doc.setFont('helvetica', 'bolditalic'); doc.setFontSize(10.5); doc.text('Terbilang', LX + 6, y);
+  doc.setFont('helvetica', 'bold'); doc.text('Rp', LX + 38, y);
+  doc.setFontSize(13);
+  doc.text(Number(order.total).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), LX + 52, y);
+  y += 3;
+  doc.setLineWidth(1.4); doc.line(LX, y, LX + 108, y);
+  doc.setLineWidth(0.3); doc.line(LX, y + 1.6, LX + 108, y + 1.6);
+
+  // Tanda tangan
+  const d = order.createdISO ? new Date(order.createdISO) : new Date();
+  const dateStr = d.toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+  const sx = 168;
+  resetText();
+  doc.text(`Jember, ${dateStr}`, sx, yb, { align: 'center' });
+  doc.text('KOPEBI Jember', sx, yb + 5, { align: 'center' });
+  doc.setDrawColor(...dark); doc.setLineWidth(0.25); doc.line(sx - 24, yb + 23, sx + 24, yb + 23);
+  doc.setFontSize(9); doc.text('Pengurus / Kasir', sx, yb + 27, { align: 'center' });
+
+  // Stempel status
+  const st = order.status || '';
+  let stamp = 'BELUM DIBAYAR', col = [217, 119, 6];
+  if (st.includes('Lunas')) { stamp = 'LUNAS'; col = [5, 150, 105]; }
+  else if (st.includes('Potong Gaji')) { stamp = 'POTONG GAJI'; col = [29, 78, 216]; }
+  doc.setTextColor(...col); doc.setDrawColor(...col); doc.setLineWidth(0.8);
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(15);
+  doc.text(stamp, 128, yb + 21, { angle: 8 });
+
+  return doc;
+}
+
+async function downloadKuitansi(order) {
+  try {
+    if (!window.jspdf) { showToast('Modul PDF belum termuat, muat ulang halaman'); return; }
+    const doc = await buildKuitansiPdf(order);
+    doc.save(`Kuitansi-${order.id}.pdf`);
+    showToast('Kuitansi PDF diunduh');
+  } catch (e) {
+    console.error(e);
+    showToast('Gagal membuat kuitansi PDF');
+  }
+}
+
+function downloadKuitansiById(id) {
+  const o = orders.find(x => x.id === id);
+  if (o) downloadKuitansi(o);
 }
 
 // Start

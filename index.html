@@ -2629,6 +2629,11 @@ async function buildKuitansiPdf(order) {
   const resetText = () => { doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(...dark); };
 
   frame();
+  if (String(order.paymentMethod || '').startsWith('ANGGARAN_')) {
+    const tag = order.paymentMethod === 'ANGGARAN_UNIT' ? (order.budgetUnit || 'Anggaran Unit Kerja') : payLabelOf(order);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(100, 116, 139);
+    doc.text(tag, W - M - 4, M + 5.5, { align: 'right' });
+  }
   let y = M + 36;
   doc.setFont('helvetica', 'bolditalic'); doc.setFontSize(16); doc.setTextColor(56, 139, 196);
   doc.text('Kwitansi', LX, y);
@@ -2668,7 +2673,6 @@ async function buildKuitansiPdf(order) {
     });
   };
   if (order.event) out(`Acara: ${order.event}`, true);
-  if (String(order.paymentMethod || '').startsWith('ANGGARAN_')) out(`Dibebankan ke: ${payLabelOf(order)}`, true);
   order.items.forEach(it => {
     const unit = (it.unit || '/pc').replace('/', '');
     out(`${it.name} - ${it.qty} ${unit} X ${kwtMoney(it.price)} = ${kwtMoney(it.price * it.qty)}`, false);

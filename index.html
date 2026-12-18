@@ -1239,6 +1239,35 @@
               <div class="kredit-warning hidden" id="kreditWarningBox"></div>
             </div>
           </label>
+
+          <div id="anggaranGroup">
+            <div style="font-size:11.5px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin:4px 0 8px;">Ditagihkan ke Kantor</div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <label class="pay-option" id="optANGGARAN_UNIT">
+                <input type="radio" name="payMethod" value="ANGGARAN_UNIT" onchange="onPayMethodChange()">
+                <div style="flex:1;">
+                  <div class="pay-title"><span>Anggaran Unit Kerja</span></div>
+                  <div class="pay-desc">Ditagihkan ke anggaran unit kerja Anda.</div>
+                  <input type="text" id="budgetUnit" class="form-control hidden" style="margin-top:8px;" placeholder="Nama unit kerja *">
+                </div>
+              </label>
+              <label class="pay-option" id="optANGGARAN_IPEBI">
+                <input type="radio" name="payMethod" value="ANGGARAN_IPEBI" onchange="onPayMethodChange()">
+                <div style="flex:1;">
+                  <div class="pay-title"><span>Anggaran IPEBI</span></div>
+                  <div class="pay-desc">Ditagihkan ke anggaran IPEBI.</div>
+                </div>
+              </label>
+              <label class="pay-option" id="optANGGARAN_CP">
+                <input type="radio" name="payMethod" value="ANGGARAN_CP" onchange="onPayMethodChange()">
+                <div style="flex:1;">
+                  <div class="pay-title"><span>Anggaran Budaya Kerja (CP)</span></div>
+                  <div class="pay-desc">Ditagihkan ke anggaran Budaya Kerja (CP).</div>
+                </div>
+              </label>
+            </div>
+            <div class="pay-desc" id="anggaranNote" style="margin-top:6px;"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -1278,7 +1307,7 @@
       <!-- Tab 1: Pegawai BI (Organik) -->
       <form id="formOrganik" onsubmit="submitOrganik(event)">
         <div class="tab-info-box">
-          Anggota <strong>Pegawai BI (Organik)</strong> dapat berbelanja seluruh unit usaha. Tersedia pembayaran <strong>QRIS</strong>, <strong>Cash / Transfer Bank</strong>, dan <strong>Kredit / Potong Gaji Bulan Depan</strong> (khusus Sembako).
+          Anggota <strong>Pegawai BI (Organik)</strong> dapat berbelanja seluruh unit usaha. Tersedia pembayaran <strong>QRIS</strong>, <strong>Cash / Transfer Bank</strong>, dan <strong>Kredit / Potong Gaji Bulan Depan</strong> (khusus Sembako), serta tagihan ke <strong>Anggaran</strong> Unit Kerja, IPEBI, atau Budaya Kerja (CP).
         </div>
         <div class="form-group">
           <label class="form-label">Nama Lengkap *</label>
@@ -1325,7 +1354,7 @@
       <!-- Tab 2: Pegawai BI (Non-Organik) -->
       <form id="formNonOrganik" class="hidden" onsubmit="submitNonOrganik(event)">
         <div class="tab-info-box">
-          Anggota <strong>Pegawai BI (Non-Organik)</strong> dapat berbelanja seluruh unit usaha. Tersedia pembayaran <strong>QRIS</strong>, <strong>Cash / Transfer Bank</strong>, dan <strong>Kredit / Potong Gaji Bulan Depan</strong> (khusus Sembako).
+          Anggota <strong>Pegawai BI (Non-Organik)</strong> dapat berbelanja seluruh unit usaha. Tersedia pembayaran <strong>QRIS</strong>, <strong>Cash / Transfer Bank</strong>, dan <strong>Kredit / Potong Gaji Bulan Depan</strong> (khusus Sembako), serta tagihan ke <strong>Anggaran</strong> Unit Kerja, IPEBI, atau Budaya Kerja (CP).
         </div>
         <div class="form-group">
           <label class="form-label">Nama Lengkap *</label>
@@ -2139,8 +2168,33 @@ function updateCartUI() {
     warnBox.classList.add('hidden');
   }
 
+  // Anggaran kantor: hanya Pegawai BI aktif
+  const anggaranOk = isCreditEligibleUser(user);
+  document.querySelectorAll('#anggaranGroup input[type="radio"]').forEach(r => {
+    r.disabled = !anggaranOk;
+    r.closest('.pay-option').classList.toggle('disabled', !anggaranOk);
+    if (!anggaranOk && r.checked) document.querySelector('input[name="payMethod"][value="QRIS"]').checked = true;
+  });
+  document.getElementById('anggaranNote').textContent = anggaranOk ? '' : 'Pembayaran via anggaran kantor hanya untuk Pegawai BI aktif (Organik & Non-Organik).';
+
   document.getElementById('checkoutBtn').textContent = user ? 'Buat Pesanan & Bayar' : 'Login Anggota untuk Checkout';
   onPayMethodChange();
+}
+
+function payLabelOf(o) {
+  switch (o.paymentMethod) {
+    case 'QRIS': return 'QRIS (Bayar Instan)';
+    case 'KREDIT': return 'Kredit / Potong Gaji Bulan Depan';
+    case 'ANGGARAN_UNIT': return 'Anggaran Unit Kerja' + (o.budgetUnit ? ' (' + o.budgetUnit + ')' : '');
+    case 'ANGGARAN_IPEBI': return 'Anggaran IPEBI';
+    case 'ANGGARAN_CP': return 'Anggaran Budaya Kerja (CP)';
+    default: return 'Cash / Transfer Bank';
+  }
+}
+function statusClassOf(st) {
+  if (st.includes('Lunas')) return 'st-lunas';
+  if (st.includes('Potong Gaji') || st.includes('Penagihan')) return 'st-kredit';
+  return 'st-pending';
 }
 
 function onPayMethodChange() {
@@ -2149,6 +2203,12 @@ function onPayMethodChange() {
   document.getElementById('optQRIS').classList.toggle('selected', val === 'QRIS');
   document.getElementById('optCASH').classList.toggle('selected', val === 'CASH');
   document.getElementById('optKREDIT').classList.toggle('selected-kredit', val === 'KREDIT');
+  ['ANGGARAN_UNIT', 'ANGGARAN_IPEBI', 'ANGGARAN_CP'].forEach(k => {
+    document.getElementById('opt' + k).classList.toggle('selected', val === k);
+  });
+  const bu = document.getElementById('budgetUnit');
+  bu.classList.toggle('hidden', val !== 'ANGGARAN_UNIT');
+  if (val === 'ANGGARAN_UNIT' && !bu.value && user && user.satker && user.satker !== 'Lainnya') bu.value = user.satker;
 }
 
 function handleCheckoutSubmit() {
@@ -2178,6 +2238,16 @@ function handleCheckoutSubmit() {
     return;
   }
   const method = document.querySelector('input[name="payMethod"]:checked').value;
+  const budgetUnit = method === 'ANGGARAN_UNIT' ? document.getElementById('budgetUnit').value.trim() : '';
+  if (method === 'ANGGARAN_UNIT' && !budgetUnit) {
+    showToast('Mohon isi nama unit kerja untuk Anggaran Unit Kerja');
+    document.getElementById('budgetUnit').focus();
+    return;
+  }
+  if (method.startsWith('ANGGARAN_') && !isCreditEligibleUser(user)) {
+    showToast('Anggaran kantor hanya untuk Pegawai BI aktif');
+    return;
+  }
   const orderId = 'KPB-' + Date.now().toString().slice(-6);
   const itemsSnapshot = cart.map(ci => {
     const p = PRODUCTS.find(x => x.id === ci.id);
@@ -2200,7 +2270,9 @@ function handleCheckoutSubmit() {
     shipping: m.shipping,
     total: m.total,
     paymentMethod: method,
-    status: method === 'KREDIT' ? 'Masuk Tagihan Potong Gaji Bulan Depan' : 'Menunggu Pembayaran'
+    budgetUnit: budgetUnit,
+    status: method === 'KREDIT' ? 'Masuk Tagihan Potong Gaji Bulan Depan'
+      : (method.startsWith('ANGGARAN_') ? 'Menunggu Penagihan ke ' + payLabelOf({ paymentMethod: method, budgetUnit }) : 'Menunggu Pembayaran')
   };
 
   if (method === 'QRIS') {
@@ -2301,8 +2373,8 @@ function confirmQrisPaid(state) {
 
 // ==================== INVOICE MODAL ====================
 function openInvoiceModal(order) {
-  const statusClass = order.status.includes('Lunas') ? 'st-lunas' : (order.status.includes('Potong Gaji') ? 'st-kredit' : 'st-pending');
-  const payLabel = order.paymentMethod === 'QRIS' ? 'QRIS (Bayar Instan)' : (order.paymentMethod === 'KREDIT' ? 'Kredit / Potong Gaji Bulan Depan' : 'Cash / Transfer Bank');
+  const statusClass = statusClassOf(order.status);
+  const payLabel = payLabelOf(order);
 
   document.getElementById('invoicePrintArea').innerHTML = `
     <div class="invoice-head">
@@ -2372,7 +2444,7 @@ function renderOrders() {
   }
 
   wrap.innerHTML = orders.map(o => {
-    const stClass = o.status.includes('Lunas') ? 'st-lunas' : (o.status.includes('Potong Gaji') ? 'st-kredit' : 'st-pending');
+    const stClass = statusClassOf(o.status);
     const itemCount = o.items.reduce((s, i) => s + i.qty, 0);
     return `
       <div class="order-card">
@@ -2385,7 +2457,7 @@ function renderOrders() {
         </div>
         <div class="order-mid">
           <div>${getUserRoleBadgeHtml(o.user)}</div>
-          <div>${itemCount} item &bull; <strong>${escapeHtml(o.paymentMethod === 'KREDIT' ? 'Kredit / Potong Gaji' : (o.paymentMethod === 'QRIS' ? 'QRIS' : 'Cash / Transfer'))}</strong></div>
+          <div>${itemCount} item &bull; <strong>${escapeHtml(o.paymentMethod === 'KREDIT' ? 'Kredit / Potong Gaji' : (o.paymentMethod === 'QRIS' ? 'QRIS' : (o.paymentMethod === 'CASH' ? 'Cash / Transfer' : payLabelOf(o))))}</strong></div>
           <div style="color:var(--muted);">${escapeHtml(o.area)}</div>
         </div>
         <div class="order-bot">
@@ -2596,6 +2668,7 @@ async function buildKuitansiPdf(order) {
     });
   };
   if (order.event) out(`Acara: ${order.event}`, true);
+  if (String(order.paymentMethod || '').startsWith('ANGGARAN_')) out(`Dibebankan ke: ${payLabelOf(order)}`, true);
   order.items.forEach(it => {
     const unit = (it.unit || '/pc').replace('/', '');
     out(`${it.name} - ${it.qty} ${unit} X ${kwtMoney(it.price)} = ${kwtMoney(it.price * it.qty)}`, false);
@@ -2636,8 +2709,9 @@ async function buildKuitansiPdf(order) {
   let stamp = 'BELUM DIBAYAR', col = [217, 119, 6];
   if (st.includes('Lunas')) { stamp = 'LUNAS'; col = [5, 150, 105]; }
   else if (st.includes('Potong Gaji')) { stamp = 'POTONG GAJI'; col = [29, 78, 216]; }
+  else if (st.includes('Penagihan')) { stamp = 'TAGIHAN ANGGARAN'; col = [29, 78, 216]; }
   doc.setTextColor(...col); doc.setDrawColor(...col); doc.setLineWidth(0.8);
-  doc.setFont('helvetica', 'bold'); doc.setFontSize(15);
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(stamp.length > 13 ? 11 : 15);
   doc.text(stamp, 128, yb + 21, { angle: 8 });
 
   return doc;
